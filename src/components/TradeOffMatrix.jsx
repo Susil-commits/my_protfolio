@@ -56,22 +56,22 @@ export default function TradeOffMatrix() {
   const active = TRADEOFF_DATA.find((item) => item.id === selectedId) || TRADEOFF_DATA[0];
 
   return (
-    <div className="p-6 rounded-3xl border border-pearl/10 bg-pearl/[0.02] space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-pearl/10">
+    <div className="p-6 rounded-3xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-white/10">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               Distributed Systems Engineering & PACELC Trade-Off Matrix
             </span>
           </div>
-          <p className="text-xs text-mist mt-1">
+          <p className="text-xs text-slate-600 dark:text-[#9c9c9d] mt-1">
             Real architectural decisions, discarded alternatives, and failure recovery trade-offs.
           </p>
         </div>
 
         {/* Project Selector Pills */}
-        <div className="flex flex-wrap gap-1.5 p-1 rounded-2xl bg-pearl/[0.03] border border-pearl/10">
+        <div className="flex flex-wrap gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10">
           {TRADEOFF_DATA.map((item) => {
             const isSelected = selectedId === item.id;
             return (
@@ -81,8 +81,8 @@ export default function TradeOffMatrix() {
                 onClick={() => setSelectedId(item.id)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all duration-300 cursor-pointer ${
                   isSelected
-                    ? 'bg-pearl text-obsidian shadow-md font-bold'
-                    : 'text-mist hover:text-pearl hover:bg-pearl/[0.06]'
+                    ? 'bg-slate-900 text-white dark:bg-white dark:text-[#040506] shadow-md font-bold'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 dark:text-[#9c9c9d] dark:hover:text-white dark:hover:bg-white/[0.06]'
                 }`}
               >
                 {item.title.split(' ')[0]}
@@ -97,42 +97,42 @@ export default function TradeOffMatrix() {
         {/* Left Column: Decision & Rationale */}
         <div className="lg:col-span-7 space-y-4">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] uppercase font-mono font-bold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+            <span className="text-[10px] uppercase font-mono font-bold px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-700 dark:text-[#63a1ff] border border-blue-500/20">
               {active.focus}
             </span>
-            <span className="text-xs text-slate font-mono">{active.title}</span>
+            <span className="text-xs text-slate-500 dark:text-[#6a6b6c] font-mono">{active.title}</span>
           </div>
 
           {/* Primary Trade-Off Statement */}
-          <div className="p-4 rounded-2xl border border-pearl/10 bg-pearl/[0.02] space-y-2">
-            <span className="text-[10px] uppercase tracking-wider text-slate font-mono block">
+          <div className="p-4 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-white dark:bg-[#07080a] space-y-2">
+            <span className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-[#6a6b6c] font-mono block">
               Core Engineering Dilemma
             </span>
-            <h4 className="text-base font-bold text-pearl leading-snug">
+            <h4 className="text-base font-bold text-slate-900 dark:text-white leading-snug">
               {active.tradeoff}
             </h4>
-            <div className="mt-3 grid sm:grid-cols-2 gap-3 pt-2 border-t border-pearl/10">
-              <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs">
-                <span className="text-[10px] uppercase font-bold text-emerald-400 block mb-1">
+            <div className="mt-3 grid sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200 dark:border-white/10">
+              <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs">
+                <span className="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400 block mb-1">
                   ✓ Chosen Architecture
                 </span>
-                <p className="text-pearl font-medium leading-relaxed">{active.choice}</p>
+                <p className="text-slate-900 dark:text-white font-medium leading-relaxed">{active.choice}</p>
               </div>
-              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs">
-                <span className="text-[10px] uppercase font-bold text-rose-400 block mb-1">
+              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs">
+                <span className="text-[10px] uppercase font-bold text-rose-700 dark:text-rose-400 block mb-1">
                   ✗ Rejected Alternative
                 </span>
-                <p className="text-mist leading-relaxed">{active.rejected}</p>
+                <p className="text-slate-600 dark:text-[#9c9c9d] leading-relaxed">{active.rejected}</p>
               </div>
             </div>
           </div>
 
           {/* Rationale & Defense */}
-          <div className="p-4 rounded-2xl border border-pearl/10 bg-pearl/[0.02] space-y-1.5">
-            <span className="text-[10px] uppercase tracking-wider text-slate font-mono block">
+          <div className="p-4 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-white dark:bg-[#07080a] space-y-1.5">
+            <span className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-[#6a6b6c] font-mono block">
               Technical Rationale & Defense
             </span>
-            <p className="text-xs sm:text-sm text-mist leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-[#9c9c9d] leading-relaxed">
               {active.why}
             </p>
           </div>
@@ -140,32 +140,32 @@ export default function TradeOffMatrix() {
 
         {/* Right Column: PACELC, Concurrency & Failover */}
         <div className="lg:col-span-5 space-y-3">
-          <div className="p-4 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 space-y-2">
+          <div className="p-4 rounded-2xl border border-blue-500/25 bg-blue-500/10 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase font-bold text-cyan-400">
+              <span className="text-[10px] font-mono uppercase font-bold text-blue-700 dark:text-[#63a1ff]">
                 PACELC Classification
               </span>
-              <span className="text-xs font-mono font-bold text-pearl">{active.pacelc.split(' ')[0]}</span>
+              <span className="text-xs font-mono font-bold text-slate-900 dark:text-white">{active.pacelc.split(' ')[0]}</span>
             </div>
-            <p className="text-xs text-mist leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-[#9c9c9d] leading-relaxed">
               {active.pacelc}
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl border border-pearl/10 bg-pearl/[0.02] space-y-1.5">
-            <span className="text-[10px] font-mono uppercase font-bold text-slate block">
+          <div className="p-4 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-white dark:bg-[#07080a] space-y-1.5">
+            <span className="text-[10px] font-mono uppercase font-bold text-slate-500 dark:text-[#6a6b6c] block">
               Concurrency & Lock Model
             </span>
-            <p className="text-xs text-pearl font-mono leading-relaxed">
+            <p className="text-xs text-slate-900 dark:text-white font-mono leading-relaxed">
               {active.concurrency}
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 space-y-1.5">
-            <span className="text-[10px] font-mono uppercase font-bold text-emerald-400 block">
+          <div className="p-4 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 space-y-1.5">
+            <span className="text-[10px] font-mono uppercase font-bold text-emerald-700 dark:text-emerald-400 block">
               Resilience & Failover Boundary
             </span>
-            <p className="text-xs text-mist leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-[#9c9c9d] leading-relaxed">
               {active.resilience}
             </p>
           </div>

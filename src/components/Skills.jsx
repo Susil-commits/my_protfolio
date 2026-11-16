@@ -83,7 +83,7 @@ export default function Skills() {
                 key={group.category}
                 onClick={() => setActiveCategory(isSelected ? null : group.category)}
                 className={`reveal-scale card-morph-border p-6 group cursor-pointer transition-all duration-300 ${
-                  isSelected ? 'border-pearl bg-pearl/[0.04] shadow-xl' : 'hover:border-pearl/20'
+                  isSelected ? 'border-slate-900 bg-slate-50 dark:border-white/30 dark:bg-white/[0.04] shadow-xl' : 'hover:border-slate-300 dark:hover:border-white/20'
                 }`}
                 style={{ transitionDelay: `${i * 0.08}s` }}
               >

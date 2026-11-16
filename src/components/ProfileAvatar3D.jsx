@@ -51,8 +51,8 @@ export default function ProfileAvatar3D() {
           style={{
             inset: '-24px',
             background: isHovered
-              ? 'radial-gradient(circle, oklch(70% 0.2 240 / 0.25) 0%, oklch(65% 0.25 290 / 0.15) 50%, transparent 70%)'
-              : 'radial-gradient(circle, oklch(70% 0.2 240 / 0.1) 0%, transparent 60%)',
+              ? 'radial-gradient(circle, rgba(255, 99, 99, 0.22) 0%, rgba(99, 161, 255, 0.15) 50%, transparent 70%)'
+              : 'radial-gradient(circle, rgba(255, 99, 99, 0.1) 0%, transparent 60%)',
             filter: 'blur(20px)',
             transition: 'all 0.7s ease',
             transform: isHovered ? 'scale(1.2)' : 'scale(1)',
@@ -78,10 +78,10 @@ export default function ProfileAvatar3D() {
               transition: 'opacity 0.3s ease',
               boxShadow: isHovered
                 ? `
-                  0 0 0 1px oklch(70% 0.2 240 / 0.6),
-                  4px 0 20px -4px oklch(70% 0.2 240 / 0.4),
-                  -4px 0 20px -4px oklch(65% 0.25 290 / 0.4),
-                  0 30px 60px -15px oklch(70% 0.2 240 / 0.5)
+                  0 0 0 1px rgba(255, 99, 99, 0.4),
+                  4px 0 20px -4px rgba(255, 99, 99, 0.3),
+                  -4px 0 20px -4px rgba(99, 161, 255, 0.3),
+                  0 25px 50px -12px rgba(0, 0, 0, 0.35)
                 `
                 : 'none',
             }}
@@ -92,7 +92,7 @@ export default function ProfileAvatar3D() {
             className="absolute inset-0 rounded-3xl"
             style={{
               padding: '2px',
-              background: 'linear-gradient(135deg, oklch(70% 0.2 240), oklch(65% 0.25 290), oklch(75% 0.18 160), oklch(70% 0.2 240))',
+              background: 'linear-gradient(135deg, #ff6363, #63a1ff, #59d499, #ff6363)',
               backgroundSize: '300% 300%',
               animation: 'gradientShift 5s ease infinite',
               transform: 'translateZ(5px)',
@@ -109,7 +109,7 @@ export default function ProfileAvatar3D() {
             className="absolute inset-0 rounded-2xl overflow-hidden"
             style={{
               transform: 'translateZ(18px)',
-              border: '1px solid oklch(70% 0.2 240 / 0.2)',
+              border: '1px solid rgba(255, 99, 99, 0.25)',
             }}
           >
             <SafeImage

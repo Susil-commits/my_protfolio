@@ -279,7 +279,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 hover:bg-slate-200/80 dark:bg-[#111214] dark:border-[#2f3031] dark:text-[#9c9c9d] dark:hover:text-white dark:hover:border-[#454647] dark:hover:bg-[#1b1c1e] transition-all duration-200"
+                className="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 hover:bg-slate-200/80 dark:bg-[#111214] dark:border-[#2f3031] dark:text-[#9c9c9d] dark:hover:text-white dark:hover:border-[#454647] dark:hover:bg-[#1b1c1e] flex items-center justify-center transition-all duration-200"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                   <path d={s.icon} />

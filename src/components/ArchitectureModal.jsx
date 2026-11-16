@@ -333,7 +333,7 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
       {/* Modal Container */}
       <div className="relative w-full max-w-4xl bg-white dark:bg-[#07080a] border border-slate-200 dark:border-[#2f3031] rounded-2xl sm:rounded-3xl shadow-2xl dark:shadow-[0_25px_80px_-15px_rgba(0,0,0,0.7)] backdrop-blur-2xl overflow-hidden z-10 my-4 sm:my-8 max-h-[92vh] flex flex-col">
         {/* Ambient Modal Glow */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-pearl/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-slate-200/50 dark:bg-white/[0.03] rounded-full blur-3xl pointer-events-none" />
 
         {/* Header */}
         <div className="flex items-start justify-between p-4 sm:p-8 border-b border-slate-200 dark:border-white/10 relative z-10 shrink-0">
@@ -352,7 +352,7 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
           <button
             onClick={onClose}
             aria-label="Close Architecture Modal"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-200 dark:border-white/15 bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-mist hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/30 hover:bg-slate-200 dark:hover:bg-white/10 flex items-center justify-center transition-all duration-300 cursor-pointer shrink-0"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-200 dark:border-white/15 bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-[#9c9c9d] hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/30 hover:bg-slate-200 dark:hover:bg-white/10 flex items-center justify-center transition-all duration-300 cursor-pointer shrink-0"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="18" y1="6" x2="6" y2="18" />
@@ -387,30 +387,30 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
           {/* TAB 1: BLUEPRINT & FLOW */}
           {activeTab === 'blueprint' && (
             <div className="space-y-6 animate-fade-in">
-              <p className="text-mist text-sm leading-relaxed">{archData.summary}</p>
+              <p className="text-slate-600 dark:text-[#9c9c9d] text-sm leading-relaxed">{archData.summary}</p>
 
               <div className="space-y-4">
-                <h4 className="text-xs uppercase tracking-widest font-bold text-slate">
+                <h4 className="text-xs uppercase tracking-widest font-bold text-slate-500 dark:text-[#6a6b6c]">
                   End-to-End Request & Data Flow
                 </h4>
-                <div className="relative pl-6 sm:pl-8 space-y-6 before:absolute before:left-3 sm:before:left-4 before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-pearl/40 before:via-pearl/15 before:to-transparent">
+                <div className="relative pl-6 sm:pl-8 space-y-6 before:absolute before:left-3 sm:before:left-4 before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-slate-300 before:via-slate-200 before:to-transparent dark:before:from-white/30 dark:before:via-white/10 dark:before:to-transparent">
                   {archData.systemFlow.map((step) => (
                     <div key={step.step} className="relative group">
                       {/* Node Bullet */}
-                      <div className="absolute -left-6 sm:-left-8 top-1 w-6 h-6 rounded-full border border-pearl/30 bg-obsidian text-pearl text-[10px] font-bold flex items-center justify-center group-hover:border-pearl group-hover:bg-pearl group-hover:text-obsidian transition-all duration-300">
+                      <div className="absolute -left-6 sm:-left-8 top-1 w-6 h-6 rounded-full border border-slate-300 dark:border-white/20 bg-slate-100 dark:bg-[#111214] text-slate-800 dark:text-white text-[10px] font-bold flex items-center justify-center group-hover:border-[#ff6363] group-hover:bg-[#ff6363] group-hover:text-white transition-all duration-300">
                         {step.step}
                       </div>
 
-                      <div className="p-4 rounded-2xl border border-pearl/10 bg-pearl/[0.02] hover:border-pearl/20 hover:bg-pearl/[0.04] transition-all duration-300">
-                        <h5 className="text-sm font-semibold text-pearl flex items-center justify-between">
+                      <div className="p-4 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 hover:border-slate-300 dark:hover:border-[#2f3031] hover:bg-slate-100/80 dark:hover:bg-[#1b1c1e]/60 transition-all duration-300">
+                        <h5 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center justify-between">
                           {step.title}
                         </h5>
-                        <p className="text-mist text-xs leading-relaxed mt-1.5">{step.description}</p>
+                        <p className="text-slate-600 dark:text-[#9c9c9d] text-xs leading-relaxed mt-1.5">{step.description}</p>
                         <div className="flex flex-wrap gap-1.5 mt-3">
                           {step.tech.map((t) => (
                             <span
                               key={t}
-                              className="text-[10px] px-2 py-0.5 rounded-md bg-pearl/[0.06] border border-pearl/10 text-pearl/80"
+                              className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/80"
                             >
                               {t}
                             </span>
@@ -427,39 +427,39 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
           {/* TAB 2: IMPLEMENTATION PATTERNS & CODE */}
           {activeTab === 'patterns' && patternData && (
             <div className="space-y-6 animate-fade-in">
-              <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl border border-pearl/10 bg-pearl/[0.02]">
+              <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono font-bold text-cyan-400">
+                    <span className="text-xs font-mono font-bold text-blue-600 dark:text-[#63a1ff]">
                       📄 {patternData.filename}
                     </span>
-                    <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                    <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-700 dark:text-[#63a1ff] border border-blue-500/20">
                       {patternData.language}
                     </span>
                   </div>
-                  <p className="text-xs text-mist mt-1 font-mono">{patternData.complexity}</p>
+                  <p className="text-xs text-slate-500 dark:text-[#9c9c9d] mt-1 font-mono">{patternData.complexity}</p>
                 </div>
 
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="text-xs font-mono text-mist hover:text-pearl px-3 py-1.5 rounded-xl bg-pearl/[0.04] border border-pearl/10 hover:border-pearl/20 transition-all cursor-pointer flex items-center gap-1.5"
+                  className="text-xs font-mono text-slate-600 hover:text-slate-900 dark:text-[#9c9c9d] dark:hover:text-white px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 transition-all cursor-pointer flex items-center gap-1.5"
                 >
                   <span>{copiedCode ? '✓ Copied' : '📋 Copy Code'}</span>
                 </button>
               </div>
 
               {/* Code Snippet Window */}
-              <div className="p-5 rounded-2xl bg-slate-950 text-slate-100 border border-pearl/15 font-mono text-xs overflow-x-auto shadow-inner">
+              <div className="p-5 rounded-2xl bg-slate-950 text-slate-100 border border-slate-800 dark:border-white/10 font-mono text-xs overflow-x-auto shadow-inner">
                 <pre className="leading-relaxed">
                   <code>{patternData.code}</code>
                 </pre>
               </div>
 
               {/* Invariant Note */}
-              <div className="p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-xs text-mist flex items-center justify-between">
-                <span className="font-mono text-[11px] text-emerald-400">{patternData.invariant}</span>
-                <span className="text-emerald-400 font-mono font-bold text-[10px]">VERIFIED</span>
+              <div className="p-3.5 rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-xs text-emerald-800 dark:text-emerald-300 flex items-center justify-between">
+                <span className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400">{patternData.invariant}</span>
+                <span className="text-emerald-700 dark:text-emerald-400 font-mono font-bold text-[10px]">VERIFIED</span>
               </div>
             </div>
           )}
@@ -468,21 +468,21 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
           {activeTab === 'db' && (
             <div className="space-y-6 animate-fade-in">
               <div className="grid sm:grid-cols-3 gap-4">
-                <div className="p-4 rounded-2xl border border-pearl/10 bg-pearl/[0.02]">
-                  <span className="text-[10px] uppercase tracking-wider text-slate">Database / Optimization</span>
-                  <p className="text-base font-bold text-pearl mt-1">{archData.dbOptimization.engine}</p>
+                <div className="p-4 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60">
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-[#6a6b6c]">Database / Optimization</span>
+                  <p className="text-base font-bold text-slate-900 dark:text-white mt-1">{archData.dbOptimization.engine}</p>
                 </div>
-                <div className="p-4 rounded-2xl border border-pearl/10 bg-pearl/[0.02]">
-                  <span className="text-[10px] uppercase tracking-wider text-slate">Latency Profile</span>
+                <div className="p-4 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60">
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-[#6a6b6c]">Latency Profile</span>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-xs text-rose-400 line-through">{archData.dbOptimization.beforeLatency}</span>
-                    <span className="text-xs text-slate">→</span>
-                    <span className="text-base font-bold text-emerald-400">{archData.dbOptimization.afterLatency}</span>
+                    <span className="text-xs text-rose-600 dark:text-rose-400 line-through">{archData.dbOptimization.beforeLatency}</span>
+                    <span className="text-xs text-slate-400 dark:text-slate-600">→</span>
+                    <span className="text-base font-bold text-emerald-600 dark:text-emerald-400">{archData.dbOptimization.afterLatency}</span>
                   </div>
                 </div>
-                <div className="p-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/5">
-                  <span className="text-[10px] uppercase tracking-wider text-emerald-400">Improvement / Agreement</span>
-                  <p className="text-xl font-bold text-emerald-300 mt-0.5">
+                <div className="p-4 rounded-2xl border border-emerald-500/25 bg-emerald-500/10">
+                  <span className="text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Improvement / Agreement</span>
+                  <p className="text-xl font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">
                     {archData.dbOptimization.improvementPercent}
                   </p>
                 </div>
@@ -490,24 +490,24 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
 
               {/* Index Code Block */}
               <div className="space-y-2">
-                <span className="text-xs uppercase tracking-widest font-bold text-slate">Applied Index / Model Definition</span>
-                <div className="p-4 rounded-2xl bg-black/70 border border-pearl/15 font-mono text-xs text-emerald-300 overflow-x-auto select-all">
+                <span className="text-xs uppercase tracking-widest font-bold text-slate-500 dark:text-[#6a6b6c]">Applied Index / Model Definition</span>
+                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 dark:border-white/10 font-mono text-xs text-emerald-400 overflow-x-auto select-all">
                   <code>{archData.dbOptimization.indexDefinition}</code>
                 </div>
               </div>
 
               {/* Rationale & Explanation */}
-              <div className="p-4 rounded-2xl border border-pearl/10 bg-pearl/[0.02] space-y-2">
-                <h5 className="text-sm font-semibold text-pearl">Optimization Mechanics</h5>
-                <p className="text-mist text-xs leading-relaxed">{archData.dbOptimization.details}</p>
+              <div className="p-4 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 space-y-2">
+                <h5 className="text-sm font-semibold text-slate-900 dark:text-white">Optimization Mechanics</h5>
+                <p className="text-slate-600 dark:text-[#9c9c9d] text-xs leading-relaxed">{archData.dbOptimization.details}</p>
               </div>
 
               {/* Metrics Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {archData.dbOptimization.metrics.map((m) => (
-                  <div key={m.label} className="p-3 rounded-xl border border-pearl/10 bg-pearl/[0.02]">
-                    <span className="text-[10px] text-slate block truncate">{m.label}</span>
-                    <span className="text-xs font-semibold text-pearl block mt-1">{m.value}</span>
+                  <div key={m.label} className="p-3 rounded-xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-100/60 dark:bg-[#111214]/60">
+                    <span className="text-[10px] text-slate-500 dark:text-[#6a6b6c] block truncate">{m.label}</span>
+                    <span className="text-xs font-semibold text-slate-900 dark:text-white block mt-1">{m.value}</span>
                   </div>
                 ))}
               </div>
@@ -518,32 +518,32 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
           {activeTab === 'security' && (
             <div className="space-y-6 animate-fade-in">
               <div className="grid md:grid-cols-2 gap-4">
-                <div className="p-5 rounded-2xl border border-pearl/10 bg-pearl/[0.02] space-y-2">
-                  <div className="flex items-center gap-2 text-pearl font-semibold text-sm">
+                <div className="p-5 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 space-y-2">
+                  <div className="flex items-center gap-2 text-slate-900 dark:text-white font-semibold text-sm">
                     <span>🔑</span> Authentication Protocol
                   </div>
-                  <p className="text-mist text-xs leading-relaxed">{archData.security.auth}</p>
+                  <p className="text-slate-600 dark:text-[#9c9c9d] text-xs leading-relaxed">{archData.security.auth}</p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-pearl/10 bg-pearl/[0.02] space-y-2">
-                  <div className="flex items-center gap-2 text-pearl font-semibold text-sm">
+                <div className="p-5 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 space-y-2">
+                  <div className="flex items-center gap-2 text-slate-900 dark:text-white font-semibold text-sm">
                     <span>🛡️</span> Authorization & RBAC
                   </div>
-                  <p className="text-mist text-xs leading-relaxed">{archData.security.rbac}</p>
+                  <p className="text-slate-600 dark:text-[#9c9c9d] text-xs leading-relaxed">{archData.security.rbac}</p>
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl border border-pearl/10 bg-pearl/[0.02] space-y-3">
-                <h5 className="text-sm font-semibold text-pearl flex items-center gap-2">
+              <div className="p-5 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 space-y-3">
+                <h5 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                   <span>🔒</span> Protective Middleware Pipeline
                 </h5>
                 <div className="grid sm:grid-cols-2 gap-2">
                   {archData.security.middleware.map((m) => (
                     <div
                       key={m}
-                      className="flex items-center gap-2 text-xs text-mist bg-pearl/[0.03] border border-pearl/10 rounded-xl p-2.5"
+                      className="flex items-center gap-2 text-xs text-slate-700 dark:text-[#9c9c9d] bg-slate-100/70 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 rounded-xl p-2.5"
                     >
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
                       <span>{m}</span>
                     </div>
                   ))}
@@ -556,32 +556,32 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
           {activeTab === 'loadtest' && (
             <div className="space-y-6 animate-fade-in">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-4 rounded-2xl border border-pearl/10 bg-pearl/[0.02]">
-                  <span className="text-[10px] uppercase tracking-wider text-slate">Framework / Harness</span>
-                  <p className="text-sm font-bold text-pearl mt-1">{archData.loadTesting.tool}</p>
+                <div className="p-4 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60">
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-[#6a6b6c]">Framework / Harness</span>
+                  <p className="text-sm font-bold text-slate-900 dark:text-white mt-1">{archData.loadTesting.tool}</p>
                 </div>
-                <div className="p-4 rounded-2xl border border-pearl/10 bg-pearl/[0.02]">
-                  <span className="text-[10px] uppercase tracking-wider text-slate">Scale / Concurrency</span>
-                  <p className="text-sm font-bold text-pearl mt-1">{archData.loadTesting.concurrency}</p>
+                <div className="p-4 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60">
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-[#6a6b6c]">Scale / Concurrency</span>
+                  <p className="text-sm font-bold text-slate-900 dark:text-white mt-1">{archData.loadTesting.concurrency}</p>
                 </div>
-                <div className="p-4 rounded-2xl border border-pearl/10 bg-pearl/[0.02]">
-                  <span className="text-[10px] uppercase tracking-wider text-slate">Latency / Speed SLA</span>
-                  <p className="text-sm font-bold text-emerald-400 mt-1">{archData.loadTesting.p95Latency}</p>
+                <div className="p-4 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60">
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-[#6a6b6c]">Latency / Speed SLA</span>
+                  <p className="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-1">{archData.loadTesting.p95Latency}</p>
                 </div>
-                <div className="p-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/5">
-                  <span className="text-[10px] uppercase tracking-wider text-emerald-400">Error / DNF Rate</span>
-                  <p className="text-sm font-bold text-emerald-300 mt-1">{archData.loadTesting.errorRate}</p>
+                <div className="p-4 rounded-2xl border border-emerald-500/25 bg-emerald-500/10">
+                  <span className="text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Error / DNF Rate</span>
+                  <p className="text-sm font-bold text-emerald-700 dark:text-emerald-300 mt-1">{archData.loadTesting.errorRate}</p>
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl border border-pearl/10 bg-pearl/[0.02] space-y-2">
-                <h5 className="text-sm font-semibold text-pearl">Benchmark Summary & Resilience</h5>
-                <p className="text-mist text-xs leading-relaxed">{archData.loadTesting.summary}</p>
+              <div className="p-5 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 space-y-2">
+                <h5 className="text-sm font-semibold text-slate-900 dark:text-white">Benchmark Summary & Resilience</h5>
+                <p className="text-slate-600 dark:text-[#9c9c9d] text-xs leading-relaxed">{archData.loadTesting.summary}</p>
               </div>
 
-              <div className="flex items-center justify-between p-4 rounded-2xl border border-pearl/10 bg-pearl/[0.02] text-xs text-mist">
+              <div className="flex items-center justify-between p-4 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 text-xs text-slate-600 dark:text-[#9c9c9d]">
                 <span>Total Benchmark Scenarios / Tests Executed</span>
-                <span className="font-semibold text-pearl font-mono">{archData.loadTesting.totalRequests}</span>
+                <span className="font-semibold text-slate-900 dark:text-white font-mono">{archData.loadTesting.totalRequests}</span>
               </div>
             </div>
           )}
@@ -589,24 +589,24 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
           {/* TAB 5: FAULT SCENARIO & RECOVERY */}
           {activeTab === 'scenario' && (
             <div className="space-y-6 animate-fade-in">
-              <div className="p-6 rounded-3xl border border-pearl/15 bg-pearl/[0.02] space-y-4">
+              <div className="p-6 rounded-3xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-1 bg-amber-500/10 text-amber-400 rounded-full border border-amber-500/20">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-1 bg-amber-500/10 text-amber-700 dark:text-amber-400 rounded-full border border-amber-500/20">
                     Real-World Production Case Study
                   </span>
                 </div>
-                <h4 className="text-lg font-bold text-pearl">
+                <h4 className="text-lg font-bold text-slate-900 dark:text-white">
                   {archData.scenario?.title || 'Production Fault Tolerance'}
                 </h4>
-                <p className="text-mist text-sm leading-relaxed">
+                <p className="text-slate-600 dark:text-[#9c9c9d] text-sm leading-relaxed">
                   {archData.scenario?.summary}
                 </p>
 
-                <div className="p-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 space-y-1">
-                  <span className="text-[10px] uppercase tracking-wider font-bold text-emerald-400 block">
+                <div className="p-4 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 space-y-1">
+                  <span className="text-[10px] uppercase tracking-wider font-bold text-emerald-700 dark:text-emerald-400 block">
                     Core Architectural Recovery Mechanism
                   </span>
-                  <p className="text-pearl text-xs font-mono font-semibold">
+                  <p className="text-slate-900 dark:text-white text-xs font-mono font-semibold">
                     {archData.scenario?.recoveryKey}
                   </p>
                 </div>
@@ -624,7 +624,7 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                   </div>
-                  <span className="text-xs font-mono text-slate ml-2">
+                  <span className="text-xs font-mono text-slate-500 dark:text-[#6a6b6c] ml-2">
                     {projectTitle.toLowerCase()}-telemetry-node
                   </span>
                 </div>
@@ -632,14 +632,14 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
                 <button
                   type="button"
                   onClick={handleCopyLogs}
-                  className="text-[11px] font-mono text-mist hover:text-pearl px-2.5 py-1 rounded-lg bg-pearl/[0.04] border border-pearl/10 hover:border-pearl/20 transition-all duration-300 cursor-pointer"
+                  className="text-[11px] font-mono text-slate-600 hover:text-slate-900 dark:text-[#9c9c9d] dark:hover:text-white px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 transition-all duration-300 cursor-pointer"
                 >
                   {copiedLog ? '✓ Copied' : 'Copy Output'}
                 </button>
               </div>
 
               {/* Terminal Window */}
-              <div className="p-5 rounded-2xl bg-slate-950 text-slate-100 border border-pearl/15 font-mono text-xs space-y-2 select-all overflow-x-auto shadow-inner">
+              <div className="p-5 rounded-2xl bg-slate-950 text-slate-100 border border-slate-800 dark:border-white/10 font-mono text-xs space-y-2 select-all overflow-x-auto shadow-inner">
                 {terminalLines.map((line, idx) => {
                   let colorClass = 'text-slate-300';
                   if (line.type === 'cmd') colorClass = 'text-cyan-400 font-bold';
@@ -655,16 +655,16 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
                 })}
               </div>
 
-              <div className="p-3 rounded-xl border border-pearl/10 bg-pearl/[0.02] text-xs text-mist flex items-center justify-between">
+              <div className="p-3 rounded-xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 text-xs text-slate-600 dark:text-[#9c9c9d] flex items-center justify-between">
                 <span className="text-[11px]">Simulated live telemetry output from verified tests & benchmarks</span>
-                <span className="text-emerald-400 font-mono font-bold text-[10px]">STATUS: OK</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-mono font-bold text-[10px]">STATUS: OK</span>
               </div>
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="p-4 sm:p-6 border-t border-pearl/10 bg-pearl/[0.02] flex items-center justify-between text-xs text-slate">
+        <div className="p-4 sm:p-6 border-t border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 flex items-center justify-between text-xs text-slate-500 dark:text-[#6a6b6c]">
           <span>Engineered with production-first resilience</span>
           <button
             onClick={onClose}

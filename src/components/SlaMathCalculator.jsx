@@ -41,16 +41,16 @@ export default function SlaMathCalculator() {
   }, [ingestRate, activeWorkers, solverMode, compression, batchSize]);
 
   return (
-    <div className="p-6 rounded-3xl border border-pearl/10 bg-pearl/[0.02] space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-pearl/10">
+    <div className="p-6 rounded-3xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-white/10">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400">
+            <span className="w-2 h-2 rounded-full bg-blue-500 dark:bg-cyan-400 animate-pulse" />
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-blue-700 dark:text-cyan-400">
               Interactive SLA & Latency Breakdown Simulator
             </span>
           </div>
-          <p className="text-xs text-mist mt-1">
+          <p className="text-xs text-slate-600 dark:text-[#9c9c9d] mt-1">
             Simulate parameter tuning across streaming pipelines, neural surrogates, and exact constraint solvers.
           </p>
         </div>
@@ -64,7 +64,7 @@ export default function SlaMathCalculator() {
               setSolverMode('surrogate');
               setCompression('snappy');
             }}
-            className="text-[11px] font-mono text-mist hover:text-pearl px-2.5 py-1 rounded-lg bg-pearl/[0.04] border border-pearl/10 hover:border-pearl/20 transition-all cursor-pointer"
+            className="text-[11px] font-mono text-slate-600 hover:text-slate-900 dark:text-[#9c9c9d] dark:hover:text-white px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 transition-all cursor-pointer"
           >
             Reset Defaults
           </button>
@@ -74,10 +74,10 @@ export default function SlaMathCalculator() {
       {/* Control Sliders Grid */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Control 1: Ingest Frequency */}
-        <div className="p-3.5 rounded-2xl border border-pearl/10 bg-pearl/[0.02] space-y-2">
+        <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-white dark:bg-[#07080a] space-y-2">
           <div className="flex justify-between items-center text-xs">
-            <span className="font-semibold text-pearl">Ingest Rate</span>
-            <span className="font-mono text-cyan-400 font-bold">{ingestRate} Hz</span>
+            <span className="font-semibold text-slate-900 dark:text-white">Ingest Rate</span>
+            <span className="font-mono text-blue-700 dark:text-[#63a1ff] font-bold">{ingestRate} Hz</span>
           </div>
           <input
             type="range"
@@ -86,9 +86,9 @@ export default function SlaMathCalculator() {
             step="10"
             value={ingestRate}
             onChange={(e) => setIngestRate(Number(e.target.value))}
-            className="w-full accent-cyan-400 cursor-pointer h-1.5 bg-pearl/10 rounded-lg"
+            className="w-full accent-blue-600 dark:accent-cyan-400 cursor-pointer h-1.5 bg-slate-200 dark:bg-white/10 rounded-lg"
           />
-          <div className="flex justify-between text-[10px] text-slate font-mono">
+          <div className="flex justify-between text-[10px] text-slate-500 dark:text-[#6a6b6c] font-mono">
             <span>10 Hz (IoT)</span>
             <span>60 Hz (F1)</span>
             <span>240 Hz</span>
@@ -96,10 +96,10 @@ export default function SlaMathCalculator() {
         </div>
 
         {/* Control 2: Active Worker Pools */}
-        <div className="p-3.5 rounded-2xl border border-pearl/10 bg-pearl/[0.02] space-y-2">
+        <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-white dark:bg-[#07080a] space-y-2">
           <div className="flex justify-between items-center text-xs">
-            <span className="font-semibold text-pearl">Worker Threads</span>
-            <span className="font-mono text-cyan-400 font-bold">{activeWorkers} Cores</span>
+            <span className="font-semibold text-slate-900 dark:text-white">Worker Threads</span>
+            <span className="font-mono text-blue-700 dark:text-[#63a1ff] font-bold">{activeWorkers} Cores</span>
           </div>
           <input
             type="range"
@@ -108,9 +108,9 @@ export default function SlaMathCalculator() {
             step="2"
             value={activeWorkers}
             onChange={(e) => setActiveWorkers(Number(e.target.value))}
-            className="w-full accent-cyan-400 cursor-pointer h-1.5 bg-pearl/10 rounded-lg"
+            className="w-full accent-blue-600 dark:accent-cyan-400 cursor-pointer h-1.5 bg-slate-200 dark:bg-white/10 rounded-lg"
           />
-          <div className="flex justify-between text-[10px] text-slate font-mono">
+          <div className="flex justify-between text-[10px] text-slate-500 dark:text-[#6a6b6c] font-mono">
             <span>2 Cores</span>
             <span>8 (Standard)</span>
             <span>32 Cores</span>
@@ -118,19 +118,19 @@ export default function SlaMathCalculator() {
         </div>
 
         {/* Control 3: Solver Strategy */}
-        <div className="p-3.5 rounded-2xl border border-pearl/10 bg-pearl/[0.02] space-y-2">
+        <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-white dark:bg-[#07080a] space-y-2">
           <div className="flex justify-between items-center text-xs">
-            <span className="font-semibold text-pearl">Decision Engine</span>
-            <span className="font-mono text-cyan-400 font-bold text-[10px]">
+            <span className="font-semibold text-slate-900 dark:text-white">Decision Engine</span>
+            <span className="font-mono text-blue-700 dark:text-[#63a1ff] font-bold text-[10px]">
               {solverMode === 'surrogate' ? 'Neural (<1ms)' : 'Exact (CP-SAT)'}
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-1 p-0.5 rounded-xl bg-pearl/[0.05] border border-pearl/10 text-[11px]">
+          <div className="grid grid-cols-2 gap-1 p-0.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-[11px]">
             <button
               type="button"
               onClick={() => setSolverMode('surrogate')}
               className={`py-1 rounded-lg font-medium transition-all cursor-pointer ${
-                solverMode === 'surrogate' ? 'bg-pearl text-obsidian font-bold shadow-sm' : 'text-mist'
+                solverMode === 'surrogate' ? 'bg-slate-900 text-white dark:bg-white dark:text-[#040506] font-bold shadow-sm' : 'text-slate-600 dark:text-[#9c9c9d]'
               }`}
             >
               Surrogate
@@ -139,7 +139,7 @@ export default function SlaMathCalculator() {
               type="button"
               onClick={() => setSolverMode('exact')}
               className={`py-1 rounded-lg font-medium transition-all cursor-pointer ${
-                solverMode === 'exact' ? 'bg-pearl text-obsidian font-bold shadow-sm' : 'text-mist'
+                solverMode === 'exact' ? 'bg-slate-900 text-white dark:bg-white dark:text-[#040506] font-bold shadow-sm' : 'text-slate-600 dark:text-[#9c9c9d]'
               }`}
             >
               Exact Solver
@@ -148,19 +148,19 @@ export default function SlaMathCalculator() {
         </div>
 
         {/* Control 4: Serialization Compression */}
-        <div className="p-3.5 rounded-2xl border border-pearl/10 bg-pearl/[0.02] space-y-2">
+        <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-white dark:bg-[#07080a] space-y-2">
           <div className="flex justify-between items-center text-xs">
-            <span className="font-semibold text-pearl">Wire Framing</span>
-            <span className="font-mono text-cyan-400 font-bold uppercase text-[10px]">{compression}</span>
+            <span className="font-semibold text-slate-900 dark:text-white">Wire Framing</span>
+            <span className="font-mono text-blue-700 dark:text-[#63a1ff] font-bold uppercase text-[10px]">{compression}</span>
           </div>
-          <div className="grid grid-cols-3 gap-1 p-0.5 rounded-xl bg-pearl/[0.05] border border-pearl/10 text-[10px]">
+          <div className="grid grid-cols-3 gap-1 p-0.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-[10px]">
             {['none', 'snappy', 'zstd'].map((comp) => (
               <button
                 key={comp}
                 type="button"
                 onClick={() => setCompression(comp)}
                 className={`py-1 rounded-lg uppercase font-mono transition-all cursor-pointer ${
-                  compression === comp ? 'bg-pearl text-obsidian font-bold shadow-sm' : 'text-mist'
+                  compression === comp ? 'bg-slate-900 text-white dark:bg-white dark:text-[#040506] font-bold shadow-sm' : 'text-slate-600 dark:text-[#9c9c9d]'
                 }`}
               >
                 {comp}
@@ -173,14 +173,14 @@ export default function SlaMathCalculator() {
       {/* Real-Time Mathematical Latency Breakdown */}
       <div className="grid lg:grid-cols-12 gap-5">
         {/* Latency Pipeline Bar */}
-        <div className="lg:col-span-7 p-4 rounded-2xl border border-pearl/10 bg-pearl/[0.02] space-y-4">
+        <div className="lg:col-span-7 p-4 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-pearl">Stage-by-Stage Latency Decomposition</span>
-            <span className="text-xs font-mono font-bold text-emerald-400">p95: {stats.p95} ms</span>
+            <span className="text-xs font-semibold text-slate-900 dark:text-white">Stage-by-Stage Latency Decomposition</span>
+            <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">p95: {stats.p95} ms</span>
           </div>
 
           {/* Breakdown progress bar */}
-          <div className="h-3 rounded-full overflow-hidden bg-pearl/10 flex">
+          <div className="h-3 rounded-full overflow-hidden bg-slate-200 dark:bg-white/10 flex">
             <div
               style={{ width: `${Math.max(10, (Number(stats.tIngest) / Number(stats.p95)) * 100)}%` }}
               className="bg-cyan-500 h-full transition-all duration-500"
@@ -205,49 +205,49 @@ export default function SlaMathCalculator() {
 
           {/* Stage Details */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
-            <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
-              <span className="text-cyan-400 block text-[10px]">1. Kafka Ingress</span>
-              <span className="text-pearl font-bold">{stats.tIngest} ms</span>
-            </div>
             <div className="p-2 rounded-xl bg-blue-500/10 border border-blue-500/20">
-              <span className="text-blue-400 block text-[10px]">2. Redis Feature</span>
-              <span className="text-pearl font-bold">{stats.tFeature} ms</span>
+              <span className="text-blue-700 dark:text-cyan-400 block text-[10px]">1. Kafka Ingress</span>
+              <span className="text-slate-900 dark:text-white font-bold">{stats.tIngest} ms</span>
+            </div>
+            <div className="p-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20">
+              <span className="text-indigo-700 dark:text-blue-400 block text-[10px]">2. Redis Feature</span>
+              <span className="text-slate-900 dark:text-white font-bold">{stats.tFeature} ms</span>
             </div>
             <div className="p-2 rounded-xl bg-purple-500/10 border border-purple-500/20">
-              <span className="text-purple-400 block text-[10px]">3. Decision Core</span>
-              <span className="text-pearl font-bold">{stats.tSolver} ms</span>
+              <span className="text-purple-700 dark:text-purple-400 block text-[10px]">3. Decision Core</span>
+              <span className="text-slate-900 dark:text-white font-bold">{stats.tSolver} ms</span>
             </div>
             <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-              <span className="text-emerald-400 block text-[10px]">4. Consensus/Ack</span>
-              <span className="text-pearl font-bold">{stats.tConsensus} ms</span>
+              <span className="text-emerald-700 dark:text-emerald-400 block text-[10px]">4. Consensus/Ack</span>
+              <span className="text-slate-900 dark:text-white font-bold">{stats.tConsensus} ms</span>
             </div>
           </div>
         </div>
 
         {/* SLA Summary Card */}
         <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-          <div className="p-3.5 rounded-2xl border border-pearl/10 bg-pearl/[0.02]">
-            <span className="text-[10px] uppercase font-mono text-slate block">p50 Latency</span>
-            <span className="text-lg font-bold text-pearl font-mono block mt-1">{stats.p50} ms</span>
-            <span className="text-[10px] text-emerald-400 mt-1 block">Median turnaround</span>
+          <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-white dark:bg-[#07080a]">
+            <span className="text-[10px] uppercase font-mono text-slate-500 dark:text-[#6a6b6c] block">p50 Latency</span>
+            <span className="text-lg font-bold text-slate-900 dark:text-white font-mono block mt-1">{stats.p50} ms</span>
+            <span className="text-[10px] text-emerald-700 dark:text-emerald-400 mt-1 block">Median turnaround</span>
           </div>
 
-          <div className="p-3.5 rounded-2xl border border-emerald-500/20 bg-emerald-500/5">
-            <span className="text-[10px] uppercase font-mono text-emerald-400 block">p99 Max SLA</span>
-            <span className="text-lg font-bold text-emerald-300 font-mono block mt-1">{stats.p99} ms</span>
-            <span className="text-[10px] text-slate mt-1 block">Upper tail bound</span>
+          <div className="p-3.5 rounded-2xl border border-emerald-500/25 bg-emerald-500/10">
+            <span className="text-[10px] uppercase font-mono text-emerald-700 dark:text-emerald-400 block">p99 Max SLA</span>
+            <span className="text-lg font-bold text-emerald-700 dark:text-emerald-300 font-mono block mt-1">{stats.p99} ms</span>
+            <span className="text-[10px] text-slate-500 dark:text-[#6a6b6c] mt-1 block">Upper tail bound</span>
           </div>
 
-          <div className="p-3.5 rounded-2xl border border-pearl/10 bg-pearl/[0.02]">
-            <span className="text-[10px] uppercase font-mono text-slate block">Estimated Throughput</span>
-            <span className="text-lg font-bold text-pearl font-mono block mt-1">{stats.throughputOps}</span>
-            <span className="text-[10px] text-slate mt-1 block">Events / second</span>
+          <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-white dark:bg-[#07080a]">
+            <span className="text-[10px] uppercase font-mono text-slate-500 dark:text-[#6a6b6c] block">Estimated Throughput</span>
+            <span className="text-lg font-bold text-slate-900 dark:text-white font-mono block mt-1">{stats.throughputOps}</span>
+            <span className="text-[10px] text-slate-500 dark:text-[#6a6b6c] mt-1 block">Events / second</span>
           </div>
 
-          <div className="p-3.5 rounded-2xl border border-pearl/10 bg-pearl/[0.02]">
-            <span className="text-[10px] uppercase font-mono text-slate block">Wire Bandwidth</span>
-            <span className="text-lg font-bold text-cyan-400 font-mono block mt-1">{stats.netBandwidth} KB/s</span>
-            <span className="text-[10px] text-slate mt-1 block">Per active sensor</span>
+          <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-white dark:bg-[#07080a]">
+            <span className="text-[10px] uppercase font-mono text-slate-500 dark:text-[#6a6b6c] block">Wire Bandwidth</span>
+            <span className="text-lg font-bold text-blue-700 dark:text-[#63a1ff] font-mono block mt-1">{stats.netBandwidth} KB/s</span>
+            <span className="text-[10px] text-slate-500 dark:text-[#6a6b6c] mt-1 block">Per active sensor</span>
           </div>
         </div>
       </div>

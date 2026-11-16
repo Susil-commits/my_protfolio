@@ -234,6 +234,16 @@
     background: linear-gradient(
       90deg,
       transparent,
+      #e2e8f0 25%,
+      rgba(255, 99, 99, 0.25) 50%,
+      #e2e8f0 75%,
+      transparent
+    );
+  }
+  :root.dark .line-decoration {
+    background: linear-gradient(
+      90deg,
+      transparent,
       #1b1c1e 25%,
       rgba(255, 99, 99, 0.18) 50%,
       #1b1c1e 75%,
@@ -242,6 +252,18 @@
   }
   .line-decoration-animated {
     height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(226, 232, 240, 0.8) 20%,
+      rgba(255, 99, 99, 0.35) 50%,
+      rgba(226, 232, 240, 0.8) 80%,
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  :root.dark .line-decoration-animated {
     background: linear-gradient(
       90deg,
       transparent,
@@ -266,7 +288,13 @@
 
   /* ── Text Gradients ── */
   .text-gradient {
-    background: linear-gradient(135deg, var(--color-pearl) 0%, var(--color-mist) 65%, var(--color-slate) 100%);
+    background: linear-gradient(135deg, #0f172a 0%, #334155 65%, #64748b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  :root.dark .text-gradient {
+    background: linear-gradient(135deg, #ffffff 0%, #9c9c9d 65%, #6a6b6c 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -274,10 +302,24 @@
   .text-gradient-accent {
     background: linear-gradient(
       135deg,
-      var(--color-pearl) 0%,
+      #0f172a 0%,
+      #e11d48 40%,
+      #ff6363 70%,
+      #0f172a 100%
+    );
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 8s ease infinite;
+  }
+  :root.dark .text-gradient-accent {
+    background: linear-gradient(
+      135deg,
+      #ffffff 0%,
       #ff6363 45%,
       #ff8a94 80%,
-      var(--color-pearl) 100%
+      #ffffff 100%
     );
     background-size: 200% 200%;
     -webkit-background-clip: text;
@@ -288,10 +330,24 @@
   .text-gradient-animated {
     background: linear-gradient(
       135deg,
-      var(--color-pearl) 0%,
+      #0f172a 0%,
+      #e11d48 35%,
+      #2563eb 70%,
+      #0f172a 100%
+    );
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 7s ease infinite;
+  }
+  :root.dark .text-gradient-animated {
+    background: linear-gradient(
+      135deg,
+      #ffffff 0%,
       #ff6363 35%,
       #63a1ff 70%,
-      var(--color-pearl) 100%
+      #ffffff 100%
     );
     background-size: 300% 300%;
     -webkit-background-clip: text;
@@ -442,10 +498,18 @@
 
   /* ── Navbar Blur ── */
   .nav-blur {
-    background: rgba(4, 5, 6, 0.82);
+    background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(48px);
     -webkit-backdrop-filter: blur(48px);
-    border-bottom: 1px solid rgba(54, 55, 57, 0.6);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.95);
+    box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+  :root.dark .nav-blur {
+    background: rgba(7, 8, 10, 0.85);
+    backdrop-filter: blur(48px);
+    -webkit-backdrop-filter: blur(48px);
+    border-bottom: 1px solid rgba(47, 48, 49, 0.8);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
 
   /* ── Section Badge — Compact & Quiet ── */
@@ -865,13 +929,13 @@
     z-index: 10002;
     background: linear-gradient(
       90deg,
-      oklch(70% 0.2 240),
-      oklch(65% 0.25 290),
-      oklch(75% 0.18 160),
-      oklch(70% 0.2 240)
+      #ff6363,
+      #ff8a94,
+      #63a1ff,
+      #ff6363
     );
     background-size: 200% 100%;
-    box-shadow: 0 0 16px oklch(70% 0.2 240 / 0.5);
+    box-shadow: 0 0 12px rgba(255, 99, 99, 0.6);
     transform-origin: left;
     animation: gradientShift 4s ease infinite;
   }

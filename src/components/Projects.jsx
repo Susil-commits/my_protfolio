@@ -93,7 +93,7 @@ function ProjectLink({ url, label, icon }) {
         rel="noopener noreferrer"
         aria-label={label}
         title={label}
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-pearl hover:text-accent1 transition-colors duration-300"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-slate-900 dark:text-[#9c9c9d] dark:hover:text-white transition-colors duration-200"
       >
         {icon}
         <span>{label}</span>
@@ -104,7 +104,7 @@ function ProjectLink({ url, label, icon }) {
     <span
       aria-label={`${label} (coming soon)`}
       title={`${label} (coming soon)`}
-      className="inline-flex items-center gap-1.5 text-xs font-medium text-slate/50 cursor-not-allowed"
+      className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 dark:text-[#6a6b6c] cursor-not-allowed"
     >
       {icon}
       <span className="hidden sm:inline">{label}</span>
