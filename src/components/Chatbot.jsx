@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { sendChatMessage, getContextualSuggestions } from '../services/geminiService';
 import { personal } from '../data/portfolio';
 import { sound } from '../services/sound';
@@ -408,6 +408,22 @@ export default function Chatbot() {
   const inputRef = useRef(null);
   const recognitionRef = useRef(null);
   const synthRef = useRef(null);
+  const messagesRef = useRef(messages);
+  const isLoadingRef = useRef(isLoading);
+  const isOpenRef = useRef(isOpen);
+  const handleSendRef = useRef(null);
+
+  useEffect(() => {
+    messagesRef.current = messages;
+  }, [messages]);
+
+  useEffect(() => {
+    isLoadingRef.current = isLoading;
+  }, [isLoading]);
+
+  useEffect(() => {
+    isOpenRef.current = isOpen;
+  }, [isOpen]);
 
   // Speech Recognition & Synthesis initialization
   useEffect(() => {
@@ -430,7 +446,7 @@ export default function Chatbot() {
           const transcript = event.results[0][0].transcript;
           if (transcript) {
             setInput(transcript);
-            handleSend(transcript);
+            handleSendRef.current?.(transcript);
           }
           setIsListening(false);
         };
@@ -454,7 +470,7 @@ export default function Chatbot() {
       sound.playJulePop();
       if (e.detail?.query) {
         setTimeout(() => {
-          handleSend(e.detail.query);
+          handleSendRef.current?.(e.detail.query);
         }, 150);
       }
     };
@@ -507,17 +523,18 @@ export default function Chatbot() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen]);
 
-  const handleSend = async (overrideText = null) => {
+  const handleSend = useCallback(async (overrideText = null) => {
     const query = (overrideText || input).trim();
-    if (!query || isLoading) return;
+    if (!query || isLoadingRef.current) return;
 
     if (synthRef.current) {
       synthRef.current.cancel();
       setIsSpeaking(false);
     }
 
+    const currentMessages = messagesRef.current;
     const newMessages = [
-      ...messages,
+      ...currentMessages,
       {
         role: 'user',
         text: query,
@@ -541,7 +558,7 @@ export default function Chatbot() {
       setMessages(updatedMessages);
       setFollowUps(getContextualSuggestions(query, botReply));
 
-      if (!isOpen) {
+      if (!isOpenRef.current) {
         setUnreadCount((prev) => prev + 1);
       }
     } catch (err) {
@@ -557,7 +574,11 @@ export default function Chatbot() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [input]);
+
+  useEffect(() => {
+    handleSendRef.current = handleSend;
+  }, [handleSend]);
 
   const handleClearChat = () => {
     if (synthRef.current) synthRef.current.cancel();
@@ -843,7 +864,7 @@ export default function Chatbot() {
                     Jule
                   </span>
                   <span
-                    className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold text-white"
+                    className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold text-white"
                     style={{ background: '#ff6363' }}
                   >
                     AI

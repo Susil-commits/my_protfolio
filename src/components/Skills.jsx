@@ -70,7 +70,7 @@ export default function Skills() {
             Technologies & <span className="text-gradient-animated">Systems Mastery</span>
           </h2>
           <p className="reveal-on-scroll text-mist mt-4 max-w-xl mx-auto text-sm">
-            Core technologies, distributed systems tools, and AI frameworks applied across 7 production platforms.
+            Core technologies, distributed systems tools, and AI frameworks applied across 6 production platforms.
           </p>
         </div>
 

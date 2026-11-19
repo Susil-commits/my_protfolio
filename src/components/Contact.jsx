@@ -163,6 +163,7 @@ export default function Contact() {
                 value={form.name}
                 onChange={handleChange}
                 required
+                maxLength={100}
                 placeholder="Your name"
                 className="input-field"
               />
@@ -177,6 +178,7 @@ export default function Contact() {
                 value={form.email}
                 onChange={handleChange}
                 required
+                maxLength={100}
                 placeholder="your@email.com"
                 className="input-field"
               />
@@ -192,6 +194,7 @@ export default function Contact() {
               value={form.subject}
               onChange={handleChange}
               required
+              maxLength={150}
               placeholder="Project inquiry"
               className="input-field"
             />

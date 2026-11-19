@@ -28,7 +28,7 @@ export default function Education() {
 
   return (
     <section ref={sectionRef} id="education" className="relative py-32 px-6 overflow-hidden">
-      <div className="ambient-glow ambient-glow-white w-[400px] h-[400px] top-10 right-1/4 opacity-8 animate-glow-pulse" />
+      <div className="ambient-glow ambient-glow-white w-[400px] h-[400px] top-10 right-1/4 opacity-10 animate-glow-pulse" />
       <div className="ambient-glow ambient-glow-white w-[200px] h-[200px] bottom-20 left-10 opacity-5 animate-float-slow" />
 
       <div className="max-w-5xl mx-auto">

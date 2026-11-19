@@ -9,6 +9,8 @@ import { useState, useEffect } from 'react';
 export function useScrollSpy(sectionIds, offset = 180) {
   const [activeId, setActiveId] = useState(sectionIds[0] || '');
 
+  const idsKey = Array.isArray(sectionIds) ? sectionIds.join(',') : '';
+
   useEffect(() => {
     if (!sectionIds || sectionIds.length === 0) return;
 
@@ -47,7 +49,8 @@ export function useScrollSpy(sectionIds, offset = 180) {
       window.removeEventListener('scroll', handleScroll);
       if (timeoutId) clearTimeout(timeoutId);
     };
-  }, [sectionIds, offset]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [idsKey, offset]);
 
   return activeId;
 }

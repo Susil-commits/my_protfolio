@@ -8,7 +8,6 @@ export default function Hero() {
   const sectionRef = useRef(null);
   const viewWork = useMagnetic(0.4);
   const getInTouch = useMagnetic(0.4);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   // Parallax tilt on hero content
@@ -23,7 +22,6 @@ export default function Hero() {
       const dx = (e.clientX - cx) / (rect.width / 2);
       const dy = (e.clientY - cy) / (rect.height / 2);
       setTilt({ x: dy * -4, y: dx * 4 });
-      setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
     }
     function handleMouseLeave() {
       setTilt({ x: 0, y: 0 });

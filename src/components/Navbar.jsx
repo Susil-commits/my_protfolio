@@ -423,7 +423,6 @@ function CommandPaletteButton({ className = '' }) {
 const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'experience', 'education', 'achievements', 'certifications', 'contact'];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeSection = useScrollSpy(SECTION_IDS);
   const navRef = useRef(null);
@@ -431,7 +430,6 @@ export default function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       const isScrolled = window.scrollY > 40;
-      setScrolled(isScrolled);
       if (navRef.current) {
         if (isScrolled) {
           navRef.current.classList.add('nav-blur');

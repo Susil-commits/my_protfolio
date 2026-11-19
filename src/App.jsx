@@ -113,7 +113,7 @@ export default function App() {
           <div className="line-decoration max-w-4xl mx-auto" />
           <Skills />
           <div className="line-decoration max-w-4xl mx-auto" />
-          <Projects />
+          <Projects onSelectProject={(title) => setSelectedArchProject(title)} />
           <div className="line-decoration max-w-4xl mx-auto" />
           <Experience />
           <div className="line-decoration max-w-4xl mx-auto" />
