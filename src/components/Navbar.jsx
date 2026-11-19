@@ -53,7 +53,7 @@ function MagneticSocialLink({ url, label, icon }) {
       aria-label={label}
       title={label}
       className="w-8 h-8 rounded-lg border border-slate-200 dark:border-[#2f3031] bg-slate-100/80 dark:bg-[#111214] flex items-center justify-center text-slate-600 dark:text-[#9c9c9d] hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-[#454647] hover:bg-slate-200/80 dark:hover:bg-[#1b1c1e] transition-all duration-200"
-      ref={magnetic.ref}
+      {...magnetic}
     >
       {icon}
     </a>
@@ -292,7 +292,7 @@ function ThemeToggle({ className = '' }) {
       onClick={toggleTheme}
       aria-label="Toggle Theme"
       className={`w-8 h-8 rounded-lg border border-slate-200 dark:border-[#2f3031] bg-slate-100/80 dark:bg-[#111214] flex items-center justify-center text-slate-600 dark:text-[#9c9c9d] hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-[#454647] hover:bg-slate-200/80 dark:hover:bg-[#1b1c1e] transition-all duration-200 cursor-pointer ${className}`}
-      ref={magnetic.ref}
+      {...magnetic}
     >
       {theme === 'dark' ? (
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

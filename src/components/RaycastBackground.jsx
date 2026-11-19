@@ -27,15 +27,7 @@ export default function RaycastBackground() {
 
   // Track cursor for dynamic cockpit spotlight & gentle 3D parallax on hero artwork
   useEffect(() => {
-    let animId = null;
-    let targetX = window.innerWidth / 2;
-    let targetY = window.innerHeight * 0.35;
-    let currX = targetX;
-    let currY = targetY;
-
     const handleMouseMove = (e) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
       setMousePos({ x: e.clientX, y: e.clientY });
 
       // Calculate normalized offset from viewport center (-1 to 1)
@@ -55,7 +47,6 @@ export default function RaycastBackground() {
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      if (animId) cancelAnimationFrame(animId);
     };
   }, []);
 

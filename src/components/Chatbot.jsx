@@ -333,7 +333,8 @@ export default function Chatbot() {
   const [copiedIndex, setCopiedIndex] = useState(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isListening, setIsListening] = useState(false);
-  const [speechSupported, setSpeechSupported] = useState(false);
+  const [speechSupported] = useState(() => typeof window !== 'undefined' && Boolean(window.SpeechRecognition || window.webkitSpeechRecognition));
+  const [hasSpeechSynthesis] = useState(() => typeof window !== 'undefined' && 'speechSynthesis' in window);
   const [followUps, setFollowUps] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
 
@@ -454,7 +455,6 @@ export default function Chatbot() {
         recognizer.onerror = () => setIsListening(false);
         recognizer.onend = () => setIsListening(false);
         recognitionRef.current = recognizer;
-        setSpeechSupported(true);
       }
 
       if ('speechSynthesis' in window) {
@@ -1047,7 +1047,7 @@ export default function Chatbot() {
                           )}
                         </button>
 
-                        {synthRef.current && (
+                        {hasSpeechSynthesis && (
                           <button
                             onClick={() => handleToggleSpeak(msg.text)}
                             className="hover:text-[#ff6363] transition-colors cursor-pointer"

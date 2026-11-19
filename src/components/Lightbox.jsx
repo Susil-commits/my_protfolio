@@ -1,17 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 export default function Lightbox({ src, alt = '', placeholder = null, onClose }) {
   const [loaded, setLoaded] = useState(false);
+  const [prevSrc, setPrevSrc] = useState(src);
 
-  useEffect(() => {
+  if (prevSrc !== src) {
+    setPrevSrc(src);
     setLoaded(false);
-    if (!src) return;
-    const img = new Image();
-    img.src = src;
-    if (img.complete && img.naturalWidth > 0) {
-      setLoaded(true);
-    }
-  }, [src]);
+  }
 
   return (
     <div

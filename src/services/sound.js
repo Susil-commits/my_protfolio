@@ -43,7 +43,9 @@ class SoundService {
 
       osc.start(now);
       osc.stop(now + 0.035);
-    } catch {}
+    } catch {
+      // AudioContext might be blocked before user interaction
+    }
   }
 
   // Jule Assistant friendly pop / chime
@@ -84,7 +86,9 @@ class SoundService {
       gain2.connect(ctx.destination);
       osc2.start(now + 0.05);
       osc2.stop(now + 0.18);
-    } catch {}
+    } catch {
+      // AudioContext might be blocked before user interaction
+    }
   }
 
   // Soft modal / drawer close
@@ -109,7 +113,9 @@ class SoundService {
 
       osc.start(now);
       osc.stop(now + 0.04);
-    } catch {}
+    } catch {
+      // AudioContext might be blocked before user interaction
+    }
   }
 
   // Message sent / received pop
@@ -134,7 +140,9 @@ class SoundService {
 
       osc.start(now);
       osc.stop(now + 0.07);
-    } catch {}
+    } catch {
+      // AudioContext might be blocked before user interaction
+    }
   }
 }
 

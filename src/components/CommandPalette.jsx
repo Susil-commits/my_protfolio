@@ -8,13 +8,15 @@ export default function CommandPalette({ isOpen, onClose, onSelectProject }) {
   const inputRef = useRef(null);
   const { theme, toggleTheme } = useTheme();
 
-  // Focus input when opened
+  // Focus input and reset query when opened
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-    } else {
-      setQuery('');
-      setSelectedIndex(0);
+      const timer = setTimeout(() => {
+        setQuery('');
+        setSelectedIndex(0);
+        inputRef.current?.focus();
+      }, 50);
+      return () => clearTimeout(timer);
     }
   }, [isOpen]);
 
@@ -80,7 +82,7 @@ export default function CommandPalette({ isOpen, onClose, onSelectProject }) {
       icon: '📫',
       onSelect: () => {
         onClose();
-        window.location.href = `mailto:${personal.email}`;
+        window.location.assign(`mailto:${personal.email}`);
       },
     },
     // Projects

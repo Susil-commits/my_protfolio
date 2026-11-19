@@ -16,12 +16,18 @@ export default function SafeImage({
 }) {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
+  const [prevSrc, setPrevSrc] = useState(src);
   const imgRef = useRef(null);
+
+  // Adjust state when src changes
+  if (prevSrc !== src) {
+    setPrevSrc(src);
+    setLoaded(false);
+    setError(false);
+  }
 
   // If image is already in memory or cached by browser, mark loaded immediately
   useEffect(() => {
-    setLoaded(false);
-    setError(false);
     if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
       setLoaded(true);
     }
