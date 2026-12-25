@@ -270,12 +270,80 @@ func FindNearestDrivers(ctx context.Context, col *mongo.Collection, lng, lat flo
   },
 };
 
-export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
+const TabIcon = ({ id }) => {
+  switch (id) {
+    case 'blueprint':
+      return (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <line x1="3" y1="9" x2="21" y2="9" />
+          <line x1="9" y1="21" x2="9" y2="9" />
+        </svg>
+      );
+    case 'patterns':
+      return (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg>
+      );
+    case 'db':
+      return (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <ellipse cx="12" cy="5" rx="9" ry="3" />
+          <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+          <path d="M3 12a9 3 0 0 0 18 0" />
+        </svg>
+      );
+    case 'security':
+      return (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      );
+    case 'loadtest':
+      return (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg>
+      );
+    case 'scenario':
+      return (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+      );
+    default:
+      return (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="4 17 10 11 4 5" />
+          <line x1="12" y1="19" x2="20" y2="19" />
+        </svg>
+      );
+  }
+};
+
+const PROJECT_KEYS = Object.keys(projectArchitectures);
+
+export default function ArchitectureModal({ projectTitle, isOpen, onClose, onSelectProject }) {
   const [activeTab, setActiveTab] = useState('blueprint');
   const [copiedLog, setCopiedLog] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [visibleLines, setVisibleLines] = useState(999);
 
   const archData = projectArchitectures[projectTitle];
+  const currentIdx = PROJECT_KEYS.indexOf(projectTitle);
+  const hasPrevNext = onSelectProject && PROJECT_KEYS.length > 1 && currentIdx !== -1;
+  const prevProject = hasPrevNext ? PROJECT_KEYS[(currentIdx - 1 + PROJECT_KEYS.length) % PROJECT_KEYS.length] : null;
+  const nextProject = hasPrevNext ? PROJECT_KEYS[(currentIdx + 1) % PROJECT_KEYS.length] : null;
+
+  const terminalLines = TERMINAL_OUTPUTS[projectTitle] || TERMINAL_OUTPUTS.FaRm;
+  const patternData = PROJECT_CODE_PATTERNS[projectTitle] || PROJECT_CODE_PATTERNS.FaRm;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -288,20 +356,29 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
     };
   }, [isOpen, onClose]);
 
+  useEffect(() => {
+    if (activeTab !== 'terminal' || visibleLines >= terminalLines.length) return;
+    const timer = setTimeout(() => {
+      setVisibleLines((n) => n + 1);
+    }, 220);
+    return () => clearTimeout(timer);
+  }, [activeTab, visibleLines, terminalLines.length]);
+
+  const handleReplayTerminal = () => {
+    setVisibleLines(1);
+  };
+
   if (!isOpen || !archData) return null;
 
   const tabs = [
-    { id: 'blueprint', label: 'System Blueprint', icon: '🏛️' },
-    { id: 'patterns', label: 'Implementation Code', icon: '📝' },
-    { id: 'db', label: 'DB & Indexing / AI', icon: '⚡' },
-    { id: 'security', label: 'Security & Auth', icon: '🛡️' },
-    { id: 'loadtest', label: 'Benchmarks & Testing', icon: '📊' },
-    { id: 'scenario', label: 'Fault Scenarios', icon: '🔥' },
-    { id: 'terminal', label: 'Live CLI & Telemetry', icon: '💻' },
+    { id: 'blueprint', label: 'System Blueprint' },
+    { id: 'patterns', label: 'Implementation' },
+    { id: 'db', label: 'DB & Indexing' },
+    { id: 'security', label: 'Security & Auth' },
+    { id: 'loadtest', label: 'Benchmarks' },
+    { id: 'scenario', label: 'Fault Scenarios' },
+    { id: 'terminal', label: 'Live CLI' },
   ];
-
-  const terminalLines = TERMINAL_OUTPUTS[projectTitle] || TERMINAL_OUTPUTS.FaRm;
-  const patternData = PROJECT_CODE_PATTERNS[projectTitle] || PROJECT_CODE_PATTERNS.FaRm;
 
   const handleCopyLogs = () => {
     const raw = terminalLines.map((l) => l.text).join('\n');
@@ -331,28 +408,36 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
       />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-4xl bg-white dark:bg-[#07080a] border border-slate-200 dark:border-[#2f3031] rounded-2xl sm:rounded-3xl shadow-2xl dark:shadow-[0_25px_80px_-15px_rgba(0,0,0,0.7)] backdrop-blur-2xl overflow-hidden z-10 my-4 sm:my-8 max-h-[92vh] flex flex-col">
+      <div className="relative w-full max-w-4xl bg-white dark:bg-[#07080a] border border-slate-200 dark:border-white/[0.12] rounded-2xl sm:rounded-3xl shadow-2xl dark:shadow-[0_28px_90px_-15px_rgba(0,0,0,0.85)] backdrop-blur-2xl overflow-hidden z-10 my-4 sm:my-8 max-h-[92vh] flex flex-col">
+        {/* Top Coral Accent Hairline */}
+        <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#ff6363]/70 to-transparent z-20 pointer-events-none" />
         {/* Ambient Modal Glow */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-slate-200/50 dark:bg-white/[0.03] rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#ff6363]/[0.04] dark:bg-[#ff6363]/[0.04] rounded-full blur-3xl pointer-events-none" />
 
         {/* Header */}
-        <div className="flex items-start justify-between p-4 sm:p-8 border-b border-slate-200 dark:border-white/10 relative z-10 shrink-0">
+        <div className="flex items-start justify-between p-4 sm:p-7 border-b border-slate-200 dark:border-white/[0.08] relative z-10 shrink-0">
           <div className="min-w-0 flex-1 pr-3">
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] px-2.5 py-0.5 sm:py-1 bg-slate-100 text-slate-700 border-slate-200 dark:bg-white/10 dark:text-white/80 dark:border-white/10 rounded-full border">
-                System Design & Architecture
+            <div className="flex flex-wrap items-center gap-2 mb-1.5">
+              <span className="inline-flex items-center gap-1.5 text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.16em] px-2.5 py-0.5 sm:py-1 bg-rose-50 text-[#ff6363] border-rose-200/70 dark:bg-[#ff6363]/10 dark:text-[#ff6363] dark:border-[#ff6363]/25 rounded-full border">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#ff6363]" />
+                System Design &amp; Architecture
               </span>
+              {hasPrevNext && (
+                <span className="text-[10px] font-mono text-slate-500 dark:text-[#6a6b6c]">
+                  {currentIdx + 1} / {PROJECT_KEYS.length}
+                </span>
+              )}
             </div>
-            <h3 id="arch-modal-title" className="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white drop-shadow-sm truncate">
+            <h3 id="arch-modal-title" className="text-lg sm:text-2xl font-semibold tracking-tight text-slate-900 dark:text-white truncate">
               {archData.title}
             </h3>
-            <p className="text-slate-500 dark:text-[#6a6b6c] text-[11px] sm:text-sm mt-0.5 sm:mt-1 truncate">{archData.tagline}</p>
+            <p className="text-slate-500 dark:text-[#9c9c9d] text-[11px] sm:text-sm mt-0.5 sm:mt-1 truncate">{archData.tagline}</p>
           </div>
 
           <button
             onClick={onClose}
             aria-label="Close Architecture Modal"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-200 dark:border-white/15 bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-[#9c9c9d] hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/30 hover:bg-slate-200 dark:hover:bg-white/10 flex items-center justify-center transition-all duration-300 cursor-pointer shrink-0"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-200 dark:border-white/[0.1] bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-[#9c9c9d] hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/25 hover:bg-slate-200 dark:hover:bg-white/[0.08] flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="18" y1="6" x2="6" y2="18" />
@@ -362,20 +447,25 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
         </div>
 
         {/* Nav Tabs */}
-        <div className="flex overflow-x-auto no-scrollbar gap-2 px-4 sm:px-8 py-2.5 sm:py-3 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02] shrink-0">
+        <div className="flex overflow-x-auto no-scrollbar gap-1.5 px-4 sm:px-7 py-2.5 border-b border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.015] shrink-0">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium rounded-xl transition-all duration-300 whitespace-nowrap cursor-pointer ${
+                onClick={() => {
+                  setActiveTab(tab.id);
+                  if (tab.id === 'terminal') setVisibleLines(1);
+                }}
+                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 whitespace-nowrap cursor-pointer border ${
                   isActive
-                    ? 'bg-slate-900 text-white dark:bg-white dark:text-[#040506] shadow-lg font-semibold'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-[#9c9c9d] dark:hover:text-white dark:hover:bg-white/[0.05]'
+                    ? 'bg-slate-900 text-white border-slate-900 dark:bg-white/[0.1] dark:text-white dark:border-white/[0.16] shadow-sm'
+                    : 'text-slate-600 border-transparent hover:text-slate-900 hover:bg-slate-100 dark:text-[#9c9c9d] dark:hover:text-white dark:hover:bg-white/[0.04]'
                 }`}
               >
-                <span>{tab.icon}</span>
+                <span className={isActive ? 'text-[#ff6363]' : 'opacity-75'}>
+                  <TabIcon id={tab.id} />
+                </span>
                 <span>{tab.label}</span>
               </button>
             );
@@ -430,10 +520,10 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
               <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono font-bold text-blue-600 dark:text-[#63a1ff]">
-                      📄 {patternData.filename}
+                    <span className="text-xs font-mono font-semibold text-blue-600 dark:text-[#63a1ff]">
+                      {patternData.filename}
                     </span>
-                    <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-700 dark:text-[#63a1ff] border border-blue-500/20">
+                    <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-700 dark:text-[#63a1ff] border border-blue-500/20">
                       {patternData.language}
                     </span>
                   </div>
@@ -443,17 +533,33 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="text-xs font-mono text-slate-600 hover:text-slate-900 dark:text-[#9c9c9d] dark:hover:text-white px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 transition-all cursor-pointer flex items-center gap-1.5"
+                  className="text-xs font-mono text-slate-600 hover:text-slate-900 dark:text-[#9c9c9d] dark:hover:text-white px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 transition-all cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>{copiedCode ? '✓ Copied' : '📋 Copy Code'}</span>
+                  <span>{copiedCode ? '✓ Copied' : 'Copy Code'}</span>
                 </button>
               </div>
 
-              {/* Code Snippet Window */}
-              <div className="p-5 rounded-2xl bg-slate-950 text-slate-100 border border-slate-800 dark:border-white/10 font-mono text-xs overflow-x-auto shadow-inner">
-                <pre className="leading-relaxed">
-                  <code>{patternData.code}</code>
-                </pre>
+              {/* Code Snippet Window with IDE Chrome & Line Numbers */}
+              <div className="rounded-2xl bg-[#050608] text-slate-100 border border-slate-800 dark:border-white/[0.1] overflow-hidden shadow-inner">
+                <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.07] bg-white/[0.02]">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#ff6363]/90" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400/90" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#59d499]/90" />
+                    <span className="ml-2 text-[11px] font-mono text-[#9c9c9d]">{patternData.filename}</span>
+                  </div>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#6a6b6c]">{patternData.language}</span>
+                </div>
+                <div className="p-4 overflow-x-auto font-mono text-xs">
+                  <pre className="leading-relaxed">
+                    {patternData.code.split('\n').map((line, i) => (
+                      <div key={i} className="flex hover:bg-white/[0.03] -mx-4 px-4">
+                        <span className="select-none w-8 shrink-0 text-right pr-4 text-slate-600">{i + 1}</span>
+                        <code className="whitespace-pre">{line || ' '}</code>
+                      </div>
+                    ))}
+                  </pre>
+                </div>
               </div>
 
               {/* Invariant Note */}
@@ -518,24 +624,27 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
           {activeTab === 'security' && (
             <div className="space-y-6 animate-fade-in">
               <div className="grid md:grid-cols-2 gap-4">
-                <div className="p-5 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 space-y-2">
+                <div className="p-5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.025] space-y-2">
                   <div className="flex items-center gap-2 text-slate-900 dark:text-white font-semibold text-sm">
-                    <span>🔑</span> Authentication Protocol
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff6363]" />
+                    <span>Authentication Protocol</span>
                   </div>
                   <p className="text-slate-600 dark:text-[#9c9c9d] text-xs leading-relaxed">{archData.security.auth}</p>
                 </div>
 
-                <div className="p-5 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 space-y-2">
+                <div className="p-5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.025] space-y-2">
                   <div className="flex items-center gap-2 text-slate-900 dark:text-white font-semibold text-sm">
-                    <span>🛡️</span> Authorization & RBAC
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#63a1ff]" />
+                    <span>Authorization &amp; RBAC</span>
                   </div>
                   <p className="text-slate-600 dark:text-[#9c9c9d] text-xs leading-relaxed">{archData.security.rbac}</p>
                 </div>
               </div>
 
-              <div className="p-5 rounded-2xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 space-y-3">
+              <div className="p-5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.025] space-y-3">
                 <h5 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-                  <span>🔒</span> Protective Middleware Pipeline
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#59d499]" />
+                  <span>Protective Middleware Pipeline</span>
                 </h5>
                 <div className="grid sm:grid-cols-2 gap-2">
                   {archData.security.middleware.map((m) => (
@@ -629,30 +738,42 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleCopyLogs}
-                  className="text-[11px] font-mono text-slate-600 hover:text-slate-900 dark:text-[#9c9c9d] dark:hover:text-white px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 transition-all duration-300 cursor-pointer"
-                >
-                  {copiedLog ? '✓ Copied' : 'Copy Output'}
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleReplayTerminal}
+                    className="text-[11px] font-mono text-slate-600 hover:text-slate-900 dark:text-[#9c9c9d] dark:hover:text-white px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-[#ff6363]/40 transition-all duration-200 cursor-pointer"
+                  >
+                    ↻ Replay
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCopyLogs}
+                    className="text-[11px] font-mono text-slate-600 hover:text-slate-900 dark:text-[#9c9c9d] dark:hover:text-white px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 transition-all duration-200 cursor-pointer"
+                  >
+                    {copiedLog ? '✓ Copied' : 'Copy Output'}
+                  </button>
+                </div>
               </div>
 
               {/* Terminal Window */}
-              <div className="p-5 rounded-2xl bg-slate-950 text-slate-100 border border-slate-800 dark:border-white/10 font-mono text-xs space-y-2 select-all overflow-x-auto shadow-inner">
-                {terminalLines.map((line, idx) => {
+              <div className="p-5 rounded-2xl bg-[#050608] text-slate-100 border border-slate-800 dark:border-white/[0.1] font-mono text-xs space-y-2 select-all overflow-x-auto shadow-inner min-h-[180px]">
+                {terminalLines.slice(0, visibleLines).map((line, idx) => {
                   let colorClass = 'text-slate-300';
-                  if (line.type === 'cmd') colorClass = 'text-cyan-400 font-bold';
-                  if (line.type === 'success') colorClass = 'text-emerald-400';
+                  if (line.type === 'cmd') colorClass = 'text-[#63a1ff] font-semibold';
+                  if (line.type === 'success') colorClass = 'text-[#59d499]';
                   if (line.type === 'warn') colorClass = 'text-amber-400';
                   if (line.type === 'info') colorClass = 'text-slate-200';
 
                   return (
-                    <div key={idx} className={`${colorClass} leading-relaxed`}>
+                    <div key={idx} className={`${colorClass} leading-relaxed animate-fade-in`}>
                       {line.text}
                     </div>
                   );
                 })}
+                {visibleLines < terminalLines.length && (
+                  <span className="inline-block w-2 h-3.5 bg-[#ff6363] animate-blink align-middle" />
+                )}
               </div>
 
               <div className="p-3 rounded-xl border border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 text-xs text-slate-600 dark:text-[#9c9c9d] flex items-center justify-between">
@@ -663,9 +784,37 @@ export default function ArchitectureModal({ projectTitle, isOpen, onClose }) {
           )}
         </div>
 
-        {/* Footer */}
-        <div className="p-4 sm:p-6 border-t border-slate-200 dark:border-[#1b1c1e] bg-slate-50/80 dark:bg-[#111214]/60 flex items-center justify-between text-xs text-slate-500 dark:text-[#6a6b6c]">
-          <span>Engineered with production-first resilience</span>
+        {/* Footer with Project Switcher */}
+        <div className="p-4 sm:px-7 sm:py-4 border-t border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.02] flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-[#6a6b6c] shrink-0">
+          <div className="flex items-center gap-2">
+            {hasPrevNext && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSelectProject(prevProject);
+                    setActiveTab('blueprint');
+                    setVisibleLines(999);
+                  }}
+                  className="btn-outline !py-1.5 !px-3 !text-xs font-mono"
+                >
+                  ← {prevProject.length > 14 ? `${prevProject.slice(0, 12)}…` : prevProject}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSelectProject(nextProject);
+                    setActiveTab('blueprint');
+                    setVisibleLines(999);
+                  }}
+                  className="btn-outline !py-1.5 !px-3 !text-xs font-mono"
+                >
+                  {nextProject.length > 14 ? `${nextProject.slice(0, 12)}…` : nextProject} →
+                </button>
+              </>
+            )}
+            {!hasPrevNext && <span>Engineered with production-first resilience</span>}
+          </div>
           <button
             onClick={onClose}
             className="btn-outline !py-1.5 !px-4 text-xs font-medium cursor-pointer"

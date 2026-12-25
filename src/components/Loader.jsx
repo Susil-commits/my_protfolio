@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { personal } from '../data/portfolio';
 import { useTheme } from '../context/ThemeContext';
 
@@ -16,21 +16,42 @@ export default function Loader({ onComplete }) {
   const [stepIdx, setStepIdx] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
   const onCompleteRef = useRef(onComplete);
+  const intervalRef = useRef(null);
+  const timersRef = useRef([]);
+  const exitedRef = useRef(false);
+
   useEffect(() => {
     onCompleteRef.current = onComplete;
   }, [onComplete]);
 
-  // Preload avatar & smooth progress progression over ~1.8s
+  const clearTimers = () => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+    timersRef.current.forEach((id) => clearTimeout(id));
+    timersRef.current = [];
+  };
+
+  // Preload avatar & smooth progress progression over ~1.4s (instant if reduced motion)
   useEffect(() => {
     if (personal?.avatar) {
       const img = new Image();
       img.src = personal.avatar;
     }
 
-    const startTime = performance.now();
-    const duration = 1800;
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      exitedRef.current = true;
+      onCompleteRef.current();
+      return;
+    }
 
-    const updateInterval = setInterval(() => {
+    const startTime = performance.now();
+    const duration = 1400;
+
+    intervalRef.current = setInterval(() => {
+      if (exitedRef.current) return;
       const elapsed = performance.now() - startTime;
       const rawProgress = Math.min(100, Math.floor((elapsed / duration) * 100));
 
@@ -40,26 +61,31 @@ export default function Loader({ onComplete }) {
       );
 
       if (rawProgress >= 100) {
-        clearInterval(updateInterval);
-        setTimeout(() => {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+        const t1 = setTimeout(() => {
+          if (exitedRef.current) return;
+          exitedRef.current = true;
           setIsExiting(true);
-          setTimeout(() => {
-            onCompleteRef.current();
-          }, 500);
-        }, 180);
+          const t2 = setTimeout(() => onCompleteRef.current(), 420);
+          timersRef.current.push(t2);
+        }, 120);
+        timersRef.current.push(t1);
       }
     }, 20);
 
-    return () => clearInterval(updateInterval);
+    return () => clearTimers();
   }, []);
 
   // Allow instant skip on click or Escape
-  const handleSkip = () => {
+  const handleSkip = useCallback(() => {
+    if (exitedRef.current) return;
+    exitedRef.current = true;
+    clearTimers();
     setIsExiting(true);
-    setTimeout(() => {
-      onCompleteRef.current();
-    }, 250);
-  };
+    const t = setTimeout(() => onCompleteRef.current(), 240);
+    timersRef.current.push(t);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -69,7 +95,7 @@ export default function Loader({ onComplete }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [handleSkip]);
 
   const isDark = theme === 'dark';
 

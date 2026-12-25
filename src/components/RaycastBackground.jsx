@@ -81,9 +81,16 @@ export default function RaycastBackground() {
       pulsePhase: Math.random() * Math.PI * 2,
     }));
 
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
     const isDark = theme === 'dark';
     let frame = 0;
     const render = () => {
+      if (document.hidden) {
+        animId = requestAnimationFrame(render);
+        return;
+      }
       frame++;
       ctx.clearRect(0, 0, width, height);
 

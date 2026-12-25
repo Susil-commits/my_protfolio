@@ -6,6 +6,9 @@ export default function CustomCursor() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    const isFinePointer = window.matchMedia?.('(pointer: fine)').matches;
+    if (!isFinePointer) return;
+
     const dot = dotRef.current;
     const ring = ringRef.current;
     if (!dot || !ring) return;

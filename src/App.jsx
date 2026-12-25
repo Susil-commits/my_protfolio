@@ -98,6 +98,12 @@ export default function App() {
   return (
     <ErrorBoundary>
       <div className="relative min-h-screen bg-obsidian text-pearl selection:bg-[#ff6363]/30 selection:text-pearl transition-colors duration-300">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10005] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#ff6363] focus:text-[#040506] focus:font-medium focus:text-xs focus:shadow-xl"
+        >
+          Skip to main content
+        </a>
         {loading && <Loader onComplete={() => setLoading(false)} />}
         
         {/* Raycast Deep-Space & Coral Neon Command Center Background */}
@@ -106,7 +112,7 @@ export default function App() {
         <ScrollProgress />
 
         <Navbar />
-        <main>
+        <main id="main-content">
           <Hero />
           <div className="line-decoration max-w-4xl mx-auto" />
           <About />
@@ -141,6 +147,7 @@ export default function App() {
               projectTitle={selectedArchProject}
               isOpen={Boolean(selectedArchProject)}
               onClose={() => setSelectedArchProject(null)}
+              onSelectProject={(title) => setSelectedArchProject(title)}
             />
           </Suspense>
         )}

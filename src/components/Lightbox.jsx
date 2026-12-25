@@ -76,7 +76,7 @@ export default function Lightbox({ src, alt = '', placeholder = null, onClose })
         onClick={(e) => e.stopPropagation()}
       >
         {/* Certificate Display Card — no overflow-hidden so bottom is never cut off */}
-        <div className="relative rounded-2xl border border-white/20 shadow-2xl bg-slate-950/95 backdrop-blur-xl p-2 sm:p-3 flex items-center justify-center">
+        <div className="relative rounded-2xl border border-white/15 shadow-2xl bg-[#07080a]/95 backdrop-blur-xl p-2 sm:p-3 flex items-center justify-center">
           {/* Low-res placeholder while full asset loads */}
           {placeholder && !loaded && (
             <img
@@ -103,8 +103,8 @@ export default function Lightbox({ src, alt = '', placeholder = null, onClose })
 
         {/* Title badge below certificate */}
         {alt && (
-          <div className="mt-3 px-4 py-1.5 rounded-full bg-slate-900/95 border border-white/20 backdrop-blur-md flex items-center gap-2 shadow-xl max-w-[90vw] shrink-0">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee] animate-pulse shrink-0" />
+          <div className="mt-3 px-4 py-1.5 rounded-full bg-[#07080a]/95 border border-white/15 backdrop-blur-md flex items-center gap-2 shadow-xl max-w-[90vw] shrink-0">
+            <span className="w-2 h-2 rounded-full bg-[#ff6363] shadow-[0_0_8px_rgba(255,99,99,0.85)] animate-pulse shrink-0" />
             <p className="text-center text-white text-xs sm:text-sm font-medium tracking-wide truncate">
               {alt}
             </p>
