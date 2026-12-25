@@ -315,14 +315,44 @@ function ThemeToggle({ className = '' }) {
   );
 }
 
+const MoreItemIcon = ({ id }) => {
+  switch (id) {
+    case 'education':
+      return (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+          <path d="M6 12v5c3 3 9 3 12 0v-5" />
+        </svg>
+      );
+    case 'achievements':
+      return (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+          <path d="M4 22h16" />
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+        </svg>
+      );
+    default:
+      return (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="8" r="6" />
+          <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+        </svg>
+      );
+  }
+};
+
 function MoreDropdown({ activeSection, onNavigate }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
   const moreItems = [
-    { label: 'Education', id: 'education', icon: '🎓' },
-    { label: 'Achievements', id: 'achievements', icon: '🏆' },
-    { label: 'Certifications', id: 'certifications', icon: '📜' },
+    { label: 'Education', id: 'education' },
+    { label: 'Achievements', id: 'achievements' },
+    { label: 'Certifications', id: 'certifications' },
   ];
 
   const isMoreActive = moreItems.some((item) => activeSection === item.id);
@@ -385,14 +415,17 @@ function MoreDropdown({ activeSection, onNavigate }) {
                   setOpen(false);
                   onNavigate?.(e, item.id);
                 }}
-                className={`flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-lg transition-colors ${
+                className={`flex items-center gap-2.5 px-3 py-2 text-xs font-medium rounded-lg transition-colors ${
                   isActive
-                    ? 'bg-slate-900 text-white dark:bg-white dark:text-[#111214] font-semibold'
+                    ? 'bg-slate-900 text-white dark:bg-white/[0.1] dark:text-white font-semibold'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-[#9c9c9d] dark:hover:text-white dark:hover:bg-white/[0.05]'
                 }`}
               >
-                <span>{item.icon}</span>
+                <span className={isActive ? 'text-[#ff6363]' : 'opacity-75'}>
+                  <MoreItemIcon id={item.id} />
+                </span>
                 <span>{item.label}</span>
+                {isActive && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#ff6363]" />}
               </a>
             );
           })}
@@ -424,33 +457,30 @@ const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'experience', 'educa
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const activeSection = useScrollSpy(SECTION_IDS);
-  const navRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      const isScrolled = window.scrollY > 40;
-      if (navRef.current) {
-        if (isScrolled) {
-          navRef.current.classList.add('nav-blur');
-        } else {
-          navRef.current.classList.remove('nav-blur');
-        }
-      }
-    };
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Lock background scroll completely when mobile menu is active
+  // Lock background scroll completely when mobile menu is active & allow Escape close
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    if (!mobileOpen) {
       document.body.style.overflow = '';
+      return;
     }
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKey);
     };
   }, [mobileOpen]);
 
@@ -488,10 +518,13 @@ export default function Navbar() {
 
   return (
     <>
-    <div className="fixed top-3 sm:top-5 inset-x-0 mx-auto w-[calc(100%-1.5rem)] sm:w-[calc(100%-2.5rem)] max-w-5xl z-50 pointer-events-none transition-all duration-300">
+    <div className={`fixed inset-x-0 mx-auto w-[calc(100%-1.5rem)] sm:w-[calc(100%-2.5rem)] max-w-5xl z-50 pointer-events-none transition-all duration-300 ${scrolled ? 'top-2.5 sm:top-3.5' : 'top-3 sm:top-5'}`}>
       <nav
-        ref={navRef}
-        className="pointer-events-auto w-full rounded-2xl border border-slate-200/90 dark:border-[#2f3031]/80 bg-white/85 dark:bg-[#07080a]/80 backdrop-blur-[48px] px-4 sm:px-5 py-2.5 sm:py-3 shadow-[0_16px_40px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.06)] flex items-center justify-between gap-2 sm:gap-4 transition-all duration-300"
+        className={`pointer-events-auto w-full rounded-2xl border backdrop-blur-2xl px-4 sm:px-5 flex items-center justify-between gap-2 sm:gap-4 transition-all duration-300 ${
+          scrolled
+            ? 'py-2 sm:py-2.5 border-slate-300/90 dark:border-white/[0.12] bg-white/92 dark:bg-[#07080a]/92 shadow-[0_18px_44px_-8px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)]'
+            : 'py-2.5 sm:py-3 border-slate-200/90 dark:border-white/[0.08] bg-white/80 dark:bg-[#07080a]/75 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_14px_38px_-10px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.05)]'
+        }`}
       >
         {/* Left: Logo with Raycast Coral Diamond Mark */}
         <div className="flex items-center justify-start shrink-0">
@@ -523,13 +556,14 @@ export default function Navbar() {
                 key={l}
                 href={`#${sectionId}`}
                 onClick={(e) => handleNavClick(e, sectionId)}
-                className={`relative px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 rounded-lg ${
+                className={`relative px-3 py-1.5 text-[13px] font-medium transition-all duration-200 rounded-lg inline-flex items-center gap-1.5 ${
                   isActive
                     ? 'text-slate-900 bg-slate-100 dark:text-white dark:bg-white/[0.08]'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 dark:text-[#9c9c9d] dark:hover:text-white dark:hover:bg-white/[0.04]'
                 }`}
               >
-                {l}
+                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#ff6363] shadow-[0_0_6px_rgba(255,99,99,0.75)]" />}
+                <span>{l}</span>
               </a>
             );
           })}
@@ -590,8 +624,14 @@ export default function Navbar() {
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, 'home')}
-            className="text-lg font-bold tracking-tight text-slate-900 dark:text-white"
+            className="flex items-center text-lg font-medium tracking-tight text-slate-900 dark:text-white"
           >
+            <span className="w-5 h-5 rounded-[5px] bg-[#ff6363] mr-2.5 flex items-center justify-center shadow-[0_0_12px_rgba(255,99,99,0.5)]">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#040506" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="4" y1="20" x2="20" y2="4" />
+                <polyline points="15 4 20 4 20 9" />
+              </svg>
+            </span>
             {personal.logo}<span className="text-[#ff6363]">.</span>
           </a>
 

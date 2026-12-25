@@ -57,10 +57,28 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 pt-6 border-t border-slate-200 dark:border-[#1b1c1e] flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mt-10 pt-6 border-t border-slate-200 dark:border-white/[0.07] flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-slate-500 dark:text-[#6a6b6c] text-xs font-mono">
             &copy; {year} {personal.name}. All rights reserved.
           </p>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.03] text-slate-600 dark:text-[#9c9c9d] hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/20 text-[11px] font-mono transition-colors cursor-pointer"
+            >
+              <span>Quick Search</span>
+              <kbd className="text-[10px] px-1 rounded bg-slate-100 dark:bg-[#1b1c1e]">⌘K</kbd>
+            </button>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.03] text-slate-600 dark:text-[#9c9c9d] hover:text-slate-900 dark:hover:text-white hover:border-[#ff6363]/40 text-[11px] font-mono transition-colors cursor-pointer"
+            >
+              <span>Top</span>
+              <span className="text-[#ff6363]">↑</span>
+            </button>
+          </div>
           <p className="text-slate-500 dark:text-[#6a6b6c] text-xs font-mono flex items-center gap-1.5">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#ff6363] animate-pulse" />
             Designed &amp; Engineered by {personal.name}

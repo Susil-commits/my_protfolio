@@ -6,7 +6,17 @@ export default function CommandPalette({ isOpen, onClose, onSelectProject }) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
+  const listRef = useRef(null);
   const { theme, toggleTheme } = useTheme();
+
+  // Keep keyboard-selected item visible inside the scrollable command list
+  useEffect(() => {
+    if (!isOpen || !listRef.current) return;
+    const activeEl = listRef.current.querySelector(`[data-cmd-index="${selectedIndex}"]`);
+    if (activeEl) {
+      activeEl.scrollIntoView({ block: 'nearest' });
+    }
+  }, [selectedIndex, isOpen]);
 
   // Focus input and reset query when opened
   useEffect(() => {
@@ -97,6 +107,33 @@ export default function CommandPalette({ isOpen, onClose, onSelectProject }) {
         if (onSelectProject) onSelectProject(p.title);
       },
     })),
+    // Section Navigation
+    ...[
+      { id: 'home', title: 'Jump to Home', subtitle: 'Hero overview & telemetry highlights', icon: '⌂' },
+      { id: 'about', title: 'Jump to About', subtitle: 'Engineering mindset & core drivers', icon: '◈' },
+      { id: 'projects', title: 'Jump to Projects', subtitle: 'Browse all 6 shipped platforms', icon: '▣' },
+      { id: 'experience', title: 'Jump to Experience', subtitle: 'Internships & work timeline', icon: '◉' },
+      { id: 'education', title: 'Jump to Education', subtitle: 'Academic background & institutions', icon: '◎' },
+      { id: 'achievements', title: 'Jump to Achievements', subtitle: 'Oracle Cloud, NASSCOM & Hackfest proofs', icon: '◆' },
+      { id: 'certifications', title: 'Jump to Certifications', subtitle: 'Hands-on bootcamps & workshops', icon: '◇' },
+      { id: 'contact', title: 'Jump to Contact', subtitle: 'Send a message or copy contact info', icon: '✉' },
+    ].map((sec) => ({
+      id: `nav-${sec.id}`,
+      category: 'Navigate',
+      title: sec.title,
+      subtitle: sec.subtitle,
+      icon: sec.icon,
+      onSelect: () => {
+        onClose();
+        const el = document.getElementById(sec.id);
+        if (el) {
+          el.querySelectorAll('.reveal-on-scroll, .reveal-left, .reveal-right, .reveal-scale, .char-stagger')
+            .forEach((child) => child.classList.add('revealed'));
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          window.history.pushState(null, '', `#${sec.id}`);
+        }
+      },
+    })),
     // Skills
     ...skills.map((s) => ({
       id: `skill-${s.category}`,
@@ -170,7 +207,7 @@ export default function CommandPalette({ isOpen, onClose, onSelectProject }) {
         </div>
 
         {/* Results List */}
-        <div className="max-h-[60vh] overflow-y-auto p-2 space-y-1">
+        <div ref={listRef} className="max-h-[60vh] overflow-y-auto p-2 space-y-1">
           {filtered.length === 0 ? (
             <div className="p-8 text-center text-sm text-slate-400 dark:text-[#6a6b6c]">
               No matching commands or projects found for &quot;{query}&quot;
@@ -181,14 +218,18 @@ export default function CommandPalette({ isOpen, onClose, onSelectProject }) {
               return (
                 <div
                   key={item.id}
+                  data-cmd-index={idx}
                   onClick={item.onSelect}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all duration-150 ${
+                  className={`relative flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all duration-150 ${
                     isSelected
-                      ? 'bg-slate-100 text-slate-900 border border-slate-200 dark:bg-[#1b1c1e] dark:text-white dark:border-[#2f3031]'
-                      : 'text-slate-600 hover:bg-slate-50 dark:text-[#9c9c9d] dark:hover:bg-[#111214] border border-transparent'
+                      ? 'bg-slate-100 text-slate-900 border border-slate-200 dark:bg-white/[0.06] dark:text-white dark:border-white/[0.12]'
+                      : 'text-slate-600 hover:bg-slate-50 dark:text-[#9c9c9d] dark:hover:bg-white/[0.03] border border-transparent'
                   }`}
                 >
+                  {isSelected && (
+                    <span className="absolute left-0 top-2.5 bottom-2.5 w-[2px] rounded-full bg-[#ff6363]" />
+                  )}
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="text-base shrink-0">{item.icon}</span>
                     <div className="min-w-0">

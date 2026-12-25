@@ -36,15 +36,20 @@ export default function ProfileAvatar3D() {
   };
 
   return (
-    <div className="reveal-scale flex justify-center mb-10 select-none">
+    <div className="reveal-scale flex justify-center mb-8 select-none">
       <div
         ref={containerRef}
         onMouseMove={handleMouseMove}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         className="relative cursor-pointer group"
-        style={{ perspective: 1200, width: 220, height: 220 }}
+        style={{ perspective: 1200, width: 204, height: 204 }}
       >
+        {/* Subtle outer geometric ring */}
+        <div
+          className="absolute -inset-3 rounded-[28px] border border-dashed border-slate-300/70 dark:border-white/[0.1] pointer-events-none transition-transform duration-500 group-hover:scale-105 group-hover:border-[#ff6363]/35"
+        />
+
         {/* Pulsing ambient halo */}
         <div
           className="absolute rounded-full pointer-events-none"
@@ -138,8 +143,8 @@ export default function ProfileAvatar3D() {
             <div
               className="absolute inset-0 pointer-events-none transition-opacity duration-300"
               style={{
-                opacity: isHovered ? 0.6 : 0,
-                background: 'linear-gradient(135deg, oklch(70% 0.2 240 / 0.08) 0%, transparent 50%, oklch(65% 0.25 290 / 0.06) 100%)',
+                opacity: isHovered ? 0.65 : 0,
+                background: 'linear-gradient(135deg, rgba(255, 99, 99, 0.14) 0%, transparent 50%, rgba(99, 161, 255, 0.12) 100%)',
                 mixBlendMode: 'overlay',
               }}
             />
