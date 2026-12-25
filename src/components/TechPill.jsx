@@ -14,10 +14,10 @@ export default function TechPill({ name, compact = false }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 font-normal rounded-md border transition-all duration-200 ${
+      className={`inline-flex items-center gap-1.5 font-normal rounded-md border transition-all duration-200 hover:-translate-y-px ${
         compact
-          ? 'px-2 py-0.5 text-[11px] bg-slate-100/90 dark:bg-[#111214] border-slate-200 dark:border-[#1b1c1e] text-slate-700 dark:text-[#9c9c9d] hover:text-slate-950 dark:hover:text-white hover:border-slate-300 dark:hover:border-[#2f3031] hover:bg-slate-200/80 dark:hover:bg-[#1b1c1e]'
-          : 'px-2.5 py-1 text-xs bg-slate-100/90 dark:bg-[#111214] border-slate-200 dark:border-[#1b1c1e] text-slate-700 dark:text-[#9c9c9d] hover:text-slate-950 dark:hover:text-white hover:border-slate-300 dark:hover:border-[#2f3031] hover:bg-slate-200/80 dark:hover:bg-[#1b1c1e]'
+          ? 'px-2 py-0.5 text-[11px] bg-slate-100/90 dark:bg-white/[0.03] border-slate-200 dark:border-white/[0.07] text-slate-700 dark:text-[#9c9c9d] hover:text-slate-950 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/[0.18] hover:bg-white dark:hover:bg-white/[0.07]'
+          : 'px-2.5 py-1 text-xs bg-slate-100/90 dark:bg-white/[0.03] border-slate-200 dark:border-white/[0.07] text-slate-700 dark:text-[#9c9c9d] hover:text-slate-950 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/[0.18] hover:bg-white dark:hover:bg-white/[0.07]'
       }`}
     >
       {hasLogo ? (

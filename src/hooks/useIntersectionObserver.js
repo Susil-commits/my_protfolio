@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
  * @param {string} selector - Selector for elements to animate
  */
 export function useIntersectionObserver(
-  options = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' },
+  options = { threshold: 0.04, rootMargin: '0px 0px -32px 0px' },
   selector = '.reveal-on-scroll, .reveal-left, .reveal-right, .reveal-scale'
 ) {
   const containerRef = useRef(null);

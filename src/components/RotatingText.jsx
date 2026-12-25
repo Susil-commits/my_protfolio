@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export default function RotatingText({ words, interval = 2200, className = '' }) {
+export default function RotatingText({ words, interval = 2400, className = '' }) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
