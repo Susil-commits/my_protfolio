@@ -6,8 +6,19 @@ export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState(null);
   const [charCount, setCharCount] = useState(0);
+  const [copiedLabel, setCopiedLabel] = useState(null);
   const sectionRef = useRef(null);
   const submitMag = useMagnetic(0.3);
+
+  const handleCopy = (e, label, value) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(value).catch(() => {});
+    }
+    setCopiedLabel(label);
+    setTimeout(() => setCopiedLabel(null), 1800);
+  };
 
   const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
@@ -22,7 +33,7 @@ export default function Contact() {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.04, rootMargin: '0px 0px -32px 0px' }
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
@@ -117,33 +128,49 @@ export default function Contact() {
         </div>
 
         {/* Direct contact info */}
-        <div className="reveal-on-scroll grid sm:grid-cols-3 gap-4 mb-12">
+        <div className="reveal-on-scroll grid sm:grid-cols-3 gap-4 mb-10">
           {contactCards.map((card) => {
+            const isCopyable = card.label === 'Email' || card.label === 'Phone';
+            const isCopied = copiedLabel === card.label;
             const content = (
               <>
-                <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-[#111214] border border-slate-200 dark:border-[#2f3031] flex items-center justify-center text-slate-500 group-hover:text-slate-900 group-hover:border-slate-300 dark:text-[#9c9c9d] dark:group-hover:text-white dark:group-hover:border-[#454647] transition-colors duration-200 mb-3">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d={card.icon} />
-                    {card.extra}
-                  </svg>
+                <div className="flex items-start justify-between mb-3">
+                  <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] flex items-center justify-center text-slate-500 group-hover:text-[#ff6363] group-hover:border-[#ff6363]/30 dark:text-[#9c9c9d] dark:group-hover:text-[#ff6363] transition-colors duration-200">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      <path d={card.icon} />
+                      {card.extra}
+                    </svg>
+                  </div>
+                  {isCopyable && (
+                    <button
+                      type="button"
+                      onClick={(e) => handleCopy(e, card.label, card.value)}
+                      aria-label={`Copy ${card.label}`}
+                      title={`Copy ${card.label}`}
+                      className="text-[10px] font-mono px-2 py-0.5 rounded-md border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.03] text-slate-500 hover:text-slate-900 dark:text-[#9c9c9d] dark:hover:text-white hover:border-slate-300 dark:hover:border-white/20 transition-all cursor-pointer"
+                    >
+                      {isCopied ? <span className="text-[#59d499]">Copied ✓</span> : 'Copy'}
+                    </button>
+                  )}
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-[#6a6b6c] font-mono uppercase tracking-[0.14em] mb-1">{card.label}</p>
+                <p className="text-[10px] text-slate-500 dark:text-[#6a6b6c] font-mono uppercase tracking-[0.14em] mb-1">{card.label}</p>
                 <p className="text-sm text-slate-900 dark:text-white font-medium break-all">{card.value}</p>
               </>
             );
             return card.href ? (
-              <a key={card.label} href={card.href} className="card-premium p-5 group block rounded-2xl bg-white dark:bg-[#07080a] border border-slate-200/80 dark:border-[#1b1c1e] hover:border-slate-300 dark:hover:border-[#2f3031] transition-all duration-300">
+              <a key={card.label} href={card.href} className="card-premium p-5 group block rounded-2xl">
                 {content}
               </a>
             ) : (
-              <div key={card.label} className="card-premium p-5 group rounded-2xl bg-white dark:bg-[#07080a] border border-slate-200/80 dark:border-[#1b1c1e] hover:border-slate-300 dark:hover:border-[#2f3031] transition-all duration-300">
+              <div key={card.label} className="card-premium p-5 group rounded-2xl">
                 {content}
               </div>
             );
           })}
         </div>
 
-        <form onSubmit={handleSubmit} className="reveal-on-scroll space-y-5">
+        <form onSubmit={handleSubmit} className="reveal-on-scroll card-premium p-6 sm:p-8 rounded-2xl relative overflow-hidden space-y-5">
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ff6363]/50 to-transparent" />
           {/* Honeypot anti-spam field */}
           <input
             type="text"
@@ -154,7 +181,7 @@ export default function Contact() {
           />
           <div className="grid sm:grid-cols-2 gap-5">
             <div className="group">
-              <label className="block text-sm text-mist mb-2 ml-1 group-focus-within:text-pearl group-focus-within:-translate-y-1 transition-all duration-300 inline-block">
+              <label className="block text-xs font-mono uppercase tracking-[0.1em] text-mist mb-2 ml-0.5 group-focus-within:text-[#ff6363] transition-colors duration-200">
                 Name
               </label>
               <input
@@ -169,7 +196,7 @@ export default function Contact() {
               />
             </div>
             <div className="group">
-              <label className="block text-sm text-mist mb-2 ml-1 group-focus-within:text-pearl group-focus-within:-translate-y-1 transition-all duration-300 inline-block">
+              <label className="block text-xs font-mono uppercase tracking-[0.1em] text-mist mb-2 ml-0.5 group-focus-within:text-[#ff6363] transition-colors duration-200">
                 Email
               </label>
               <input
@@ -185,7 +212,7 @@ export default function Contact() {
             </div>
           </div>
           <div className="group">
-            <label className="block text-sm text-mist mb-2 ml-1 group-focus-within:text-pearl transition-colors duration-300">
+            <label className="block text-xs font-mono uppercase tracking-[0.1em] text-mist mb-2 ml-0.5 group-focus-within:text-[#ff6363] transition-colors duration-200">
               Subject
             </label>
             <input
@@ -200,11 +227,11 @@ export default function Contact() {
             />
           </div>
           <div className="group">
-            <label className="flex justify-between text-sm text-mist mb-2 ml-1">
-              <span className="group-focus-within:text-pearl transition-colors duration-300">
+            <label className="flex justify-between text-xs font-mono uppercase tracking-[0.1em] text-mist mb-2 ml-0.5">
+              <span className="group-focus-within:text-[#ff6363] transition-colors duration-200">
                 Message
               </span>
-              <span className="text-xs text-slate font-mono">
+              <span className="text-[11px] text-slate font-mono">
                 {charCount}/500
               </span>
             </label>
@@ -223,12 +250,12 @@ export default function Contact() {
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="btn-primary w-full justify-center group disabled:opacity-70 disabled:cursor-not-allowed"
+            className="btn-primary w-full justify-center !py-3 group disabled:opacity-70 disabled:cursor-not-allowed"
             {...submitMag}
           >
             {status === 'loading' ? (
               <>
-                <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <span className="w-4 h-4 border-2 border-current/30 border-t-current rounded-full animate-spin" />
                 Sending...
               </>
             ) : (

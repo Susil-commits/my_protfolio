@@ -107,7 +107,7 @@ export default function About() {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.04, rootMargin: '0px 0px -32px 0px' }
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
@@ -136,12 +136,13 @@ export default function About() {
         {/* Dual Tables in ONE LINE side-by-side on desktop, responsive on mobile */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch reveal-on-scroll">
           {/* Table 1: How I Think & Work */}
-          <div className="card-premium p-6 sm:p-7 lg:p-8 rounded-2xl bg-white dark:bg-[#07080a] border border-slate-200/80 dark:border-[#1b1c1e] hover:border-slate-300 dark:hover:border-[#2f3031] relative group transition-all duration-300 flex flex-col justify-between">
+          <div className="card-premium p-6 sm:p-7 lg:p-8 rounded-2xl relative group flex flex-col justify-between overflow-hidden">
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ff6363]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <div>
               {/* Header */}
-              <div className="flex items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-[#1b1c1e]">
+              <div className="flex items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-white/[0.07]">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#111214] border border-slate-200 dark:border-[#2f3031] flex items-center justify-center text-slate-900 dark:text-white shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-[#ff6363]/10 border border-rose-200/70 dark:border-[#ff6363]/25 flex items-center justify-center shrink-0">
                     <PrincipleIcon name="brain" className="w-5 h-5 text-[#ff6363]" />
                   </div>
                   <div>
@@ -149,29 +150,30 @@ export default function About() {
                     <p className="text-slate-500 dark:text-[#6a6b6c] text-xs font-mono tracking-wide">Engineering Philosophy &amp; Mindset</p>
                   </div>
                 </div>
-                <span className="text-[10px] uppercase font-mono tracking-widest px-2.5 py-1 rounded bg-slate-100 dark:bg-[#111214] border border-slate-200 dark:border-[#2f3031] text-slate-600 dark:text-[#9c9c9d] shrink-0">
+                <span className="text-[10px] uppercase font-mono tracking-widest px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-[#9c9c9d] shrink-0">
                   5 Tenets
                 </span>
               </div>
 
               {/* Items List */}
-              <div className="mt-5 space-y-3">
+              <div className="mt-5 space-y-2.5">
                 {about.principles?.howIThink.map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-3.5 sm:p-4 rounded-xl bg-slate-50/80 hover:bg-slate-100/90 dark:bg-[#111214]/60 dark:hover:bg-[#111214] border border-slate-200/70 hover:border-slate-300 dark:border-[#1b1c1e] dark:hover:border-[#2f3031] transition-all duration-200 group/item relative overflow-hidden"
+                    className="p-3.5 sm:p-4 rounded-xl bg-slate-50/80 hover:bg-slate-100/90 dark:bg-white/[0.02] dark:hover:bg-white/[0.04] border border-slate-200/70 hover:border-slate-300 dark:border-white/[0.05] dark:hover:border-white/[0.12] transition-all duration-200 group/item relative overflow-hidden"
                   >
                     <div className="flex items-start gap-3.5">
-                      <div className="mt-0.5 w-7 h-7 rounded-lg bg-white dark:bg-[#07080a] border border-slate-200 dark:border-[#2f3031] group-hover/item:border-[#ff6363]/40 flex items-center justify-center text-slate-500 dark:text-[#9c9c9d] group-hover/item:text-[#ff6363] shrink-0 transition-colors duration-200">
+                      <div className="mt-0.5 w-8 h-8 rounded-lg bg-white dark:bg-[#07080a] border border-slate-200 dark:border-white/[0.08] group-hover/item:border-[#ff6363]/40 flex items-center justify-center text-slate-500 dark:text-[#9c9c9d] group-hover/item:text-[#ff6363] shrink-0 transition-colors duration-200">
                         <PrincipleIcon name={item.icon} className="w-3.5 h-3.5" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                          <h4 className="text-slate-900 dark:text-white text-sm font-medium transition-colors duration-200">
-                            {item.title}
+                          <h4 className="text-slate-900 dark:text-white text-sm font-medium transition-colors duration-200 flex items-center gap-2">
+                            <span className="font-mono text-[10px] text-[#ff6363]/80">{String(idx + 1).padStart(2, '0')}</span>
+                            <span>{item.title}</span>
                           </h4>
                           {item.tag && (
-                            <span className="text-[9px] font-mono uppercase tracking-wider text-slate-600 dark:text-[#9c9c9d] px-2 py-0.5 rounded bg-slate-100 dark:bg-[#1b1c1e] border border-slate-200 dark:border-[#2f3031]">
+                            <span className="text-[9px] font-mono uppercase tracking-wider text-slate-600 dark:text-[#9c9c9d] px-2 py-0.5 rounded-md bg-white dark:bg-[#1b1c1e] border border-slate-200 dark:border-white/[0.08]">
                               {item.tag}
                             </span>
                           )}
@@ -188,42 +190,44 @@ export default function About() {
           </div>
 
           {/* Table 2: What I Bring */}
-          <div className="card-premium p-6 sm:p-7 lg:p-8 rounded-2xl bg-white dark:bg-[#07080a] border border-slate-200/80 dark:border-[#1b1c1e] hover:border-slate-300 dark:hover:border-[#2f3031] relative group transition-all duration-300 flex flex-col justify-between">
+          <div className="card-premium p-6 sm:p-7 lg:p-8 rounded-2xl relative group flex flex-col justify-between overflow-hidden">
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#63a1ff]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <div>
               {/* Header */}
-              <div className="flex items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-[#1b1c1e]">
+              <div className="flex items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-white/[0.07]">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#111214] border border-slate-200 dark:border-[#2f3031] flex items-center justify-center text-slate-900 dark:text-white shrink-0">
-                    <PrincipleIcon name="rocket" className="w-5 h-5 text-[#ff6363]" />
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-[#63a1ff]/10 border border-blue-200/70 dark:border-[#63a1ff]/25 flex items-center justify-center shrink-0">
+                    <PrincipleIcon name="rocket" className="w-5 h-5 text-[#63a1ff]" />
                   </div>
                   <div>
                     <h3 className="text-slate-900 dark:text-white font-medium text-lg sm:text-xl tracking-tight">What I Bring</h3>
                     <p className="text-slate-500 dark:text-[#6a6b6c] text-xs font-mono tracking-wide">Core Capabilities &amp; Technical Scope</p>
                   </div>
                 </div>
-                <span className="text-[10px] uppercase font-mono tracking-widest px-2.5 py-1 rounded bg-slate-100 dark:bg-[#111214] border border-slate-200 dark:border-[#2f3031] text-slate-600 dark:text-[#9c9c9d] shrink-0">
+                <span className="text-[10px] uppercase font-mono tracking-widest px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-[#9c9c9d] shrink-0">
                   5 Drivers
                 </span>
               </div>
 
               {/* Items List */}
-              <div className="mt-5 space-y-3">
+              <div className="mt-5 space-y-2.5">
                 {about.principles?.whatIBring.map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-3.5 sm:p-4 rounded-xl bg-slate-50/80 hover:bg-slate-100/90 dark:bg-[#111214]/60 dark:hover:bg-[#111214] border border-slate-200/70 hover:border-slate-300 dark:border-[#1b1c1e] dark:hover:border-[#2f3031] transition-all duration-200 group/item relative overflow-hidden"
+                    className="p-3.5 sm:p-4 rounded-xl bg-slate-50/80 hover:bg-slate-100/90 dark:bg-white/[0.02] dark:hover:bg-white/[0.04] border border-slate-200/70 hover:border-slate-300 dark:border-white/[0.05] dark:hover:border-white/[0.12] transition-all duration-200 group/item relative overflow-hidden"
                   >
                     <div className="flex items-start gap-3.5">
-                      <div className="mt-0.5 w-7 h-7 rounded-lg bg-white dark:bg-[#07080a] border border-slate-200 dark:border-[#2f3031] group-hover/item:border-[#ff6363]/40 flex items-center justify-center text-slate-500 dark:text-[#9c9c9d] group-hover/item:text-[#ff6363] shrink-0 transition-colors duration-200">
+                      <div className="mt-0.5 w-8 h-8 rounded-lg bg-white dark:bg-[#07080a] border border-slate-200 dark:border-white/[0.08] group-hover/item:border-[#63a1ff]/40 flex items-center justify-center text-slate-500 dark:text-[#9c9c9d] group-hover/item:text-[#63a1ff] shrink-0 transition-colors duration-200">
                         <PrincipleIcon name={item.icon} className="w-3.5 h-3.5" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                          <h4 className="text-slate-900 dark:text-white text-sm font-medium transition-colors duration-200">
-                            {item.title}
+                          <h4 className="text-slate-900 dark:text-white text-sm font-medium transition-colors duration-200 flex items-center gap-2">
+                            <span className="font-mono text-[10px] text-[#63a1ff]/80">{String(idx + 1).padStart(2, '0')}</span>
+                            <span>{item.title}</span>
                           </h4>
                           {item.tag && (
-                            <span className="text-[9px] font-mono uppercase tracking-wider text-slate-600 dark:text-[#9c9c9d] px-2 py-0.5 rounded bg-slate-100 dark:bg-[#1b1c1e] border border-slate-200 dark:border-[#2f3031]">
+                            <span className="text-[9px] font-mono uppercase tracking-wider text-slate-600 dark:text-[#9c9c9d] px-2 py-0.5 rounded-md bg-white dark:bg-[#1b1c1e] border border-slate-200 dark:border-white/[0.08]">
                               {item.tag}
                             </span>
                           )}

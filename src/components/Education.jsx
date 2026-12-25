@@ -19,7 +19,7 @@ export default function Education() {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.04, rootMargin: '0px 0px -32px 0px' }
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
@@ -50,9 +50,10 @@ export default function Education() {
             return (
               <SpotlightCard
                 key={edu.institution}
-                className="reveal-scale card-premium p-6 group flex flex-col justify-between bg-white dark:bg-[#07080a] border border-slate-200/80 dark:border-[#1b1c1e] hover:border-slate-300 dark:hover:border-[#2f3031] rounded-2xl transition-all duration-300"
+                className="reveal-scale card-premium p-6 group relative overflow-hidden flex flex-col justify-between rounded-2xl"
                 style={{ transitionDelay: `${i * 0.1}s` }}
               >
+                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#63a1ff]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="relative z-10 tilt-pop">
                   {/* Institution Image Banner */}
                   {hasImage && (
@@ -67,14 +68,17 @@ export default function Education() {
                       }}
                       aria-label={`Preview ${edu.institution} image`}
                       title="Click to view full preview"
-                      className="relative w-full h-40 rounded-xl overflow-hidden mb-4 border border-slate-200 hover:border-slate-300 dark:border-[#2f3031] dark:hover:border-[#454647] transition-all duration-200 group/pic cursor-pointer block bg-slate-100 dark:bg-[#040506]"
+                      className="relative w-full h-40 rounded-xl overflow-hidden mb-4 border border-slate-200 hover:border-slate-300 dark:border-white/[0.08] dark:hover:border-white/20 transition-all duration-200 group/pic cursor-pointer block bg-slate-100 dark:bg-[#040506]"
                     >
                       <SafeImage
                         src={edu.image.thumb}
                         alt={edu.institution}
                         title={certTitle}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover/pic:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover/pic:scale-105"
                       />
+
+                      {/* Subtle bottom vignette */}
+                      <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/45 to-transparent pointer-events-none" />
 
                       {/* Hover zoom overlay */}
                       <div className="absolute inset-0 bg-black/0 group-hover/pic:bg-black/40 transition-colors duration-200 flex items-center justify-center">
@@ -120,7 +124,8 @@ export default function Education() {
                 </div>
 
                 <div className="relative z-10 mt-5 pt-3 border-t border-slate-200 dark:border-[#1b1c1e] flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-800 dark:text-white bg-slate-100 dark:bg-[#111214] px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#2f3031]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-800 dark:text-white bg-slate-100 dark:bg-white/[0.04] px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.08]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#59d499]" />
                     {edu.score}
                   </span>
                   {hasImage && (

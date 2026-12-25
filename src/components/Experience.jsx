@@ -19,7 +19,7 @@ export default function Experience() {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.04, rootMargin: '0px 0px -32px 0px' }
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
@@ -69,22 +69,24 @@ export default function Experience() {
                     i % 2 === 0 ? 'md:pr-16 md:text-right' : 'md:pl-16'
                   }`}
                 >
-                  <SpotlightCard className="card-premium p-6 group rounded-2xl bg-white dark:bg-[#07080a] border border-slate-200/80 dark:border-[#1b1c1e] hover:border-slate-300 dark:hover:border-[#2f3031] transition-all duration-300">
-                    <span className="text-xs font-medium text-slate-600 dark:text-[#9c9c9d] font-mono uppercase tracking-[0.14em] bg-slate-100 dark:bg-[#111214] px-3 py-1 rounded border border-slate-200 dark:border-[#2f3031]">
+                  <SpotlightCard className="card-premium p-6 group relative overflow-hidden rounded-2xl">
+                    <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ff6363]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-700 dark:text-[#d4d4d8] font-mono uppercase tracking-[0.12em] bg-slate-100 dark:bg-white/[0.04] px-3 py-1 rounded-full border border-slate-200 dark:border-white/[0.08]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#ff6363]" />
                       {exp.period}
                     </span>
-                    <h3 className="text-slate-900 dark:text-white font-medium text-lg mt-3 transition-colors duration-200">
+                    <h3 className="text-slate-900 dark:text-white font-semibold text-lg mt-3 tracking-tight">
                       {exp.role}
                     </h3>
                     <p className="text-slate-600 dark:text-[#9c9c9d] text-sm mt-1">{exp.company}</p>
                     <p className="text-slate-600 dark:text-[#9c9c9d] text-sm mt-3 leading-relaxed">
                       {exp.description}
                     </p>
-                    <div className="flex gap-2 mt-4 flex-wrap">
+                    <div className={`flex gap-1.5 mt-4 flex-wrap ${i % 2 === 0 ? 'md:justify-end' : ''}`}>
                       {exp.highlights.map((h) => (
                         <span
                           key={h}
-                          className="text-[10px] font-mono text-slate-500 dark:text-[#6a6b6c] bg-slate-100 dark:bg-[#111214] px-2 py-0.5 rounded border border-slate-200 dark:border-[#1b1c1e]"
+                          className="text-[10px] font-mono text-slate-600 dark:text-[#9c9c9d] bg-slate-100 dark:bg-white/[0.03] px-2 py-0.5 rounded-md border border-slate-200 dark:border-white/[0.07]"
                         >
                           {h}
                         </span>

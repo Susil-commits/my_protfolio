@@ -4,6 +4,67 @@ import { useLightbox } from '../context/LightboxContext';
 import SpotlightCard from './SpotlightCard';
 import SafeImage from './SafeImage';
 
+const ACHIEVEMENT_STYLES = [
+  { bar: 'via-amber-400/70', well: 'bg-amber-50 dark:bg-amber-400/10 border-amber-200/70 dark:border-amber-400/25 text-amber-500 dark:text-amber-400', type: 'medal' },
+  { bar: 'via-[#ff6363]/70', well: 'bg-rose-50 dark:bg-[#ff6363]/10 border-rose-200/70 dark:border-[#ff6363]/25 text-[#ff6363]', type: 'trophy' },
+  { bar: 'via-[#63a1ff]/70', well: 'bg-blue-50 dark:bg-[#63a1ff]/10 border-blue-200/70 dark:border-[#63a1ff]/25 text-[#63a1ff]', type: 'award' },
+  { bar: 'via-[#ff6363]/70', well: 'bg-rose-50 dark:bg-[#ff6363]/10 border-rose-200/70 dark:border-[#ff6363]/25 text-[#ff6363]', type: 'sparkles' },
+  { bar: 'via-[#59d499]/70', well: 'bg-emerald-50 dark:bg-[#59d499]/10 border-emerald-200/70 dark:border-[#59d499]/25 text-[#59d499]', type: 'chart' },
+  { bar: 'via-[#63a1ff]/70', well: 'bg-blue-50 dark:bg-[#63a1ff]/10 border-blue-200/70 dark:border-[#63a1ff]/25 text-[#63a1ff]', type: 'cpu' },
+];
+
+const AchievementIcon = ({ type }) => {
+  switch (type) {
+    case 'medal':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="8" r="6" />
+          <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+        </svg>
+      );
+    case 'trophy':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+          <path d="M4 22h16" />
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+        </svg>
+      );
+    case 'sparkles':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+        </svg>
+      );
+    case 'chart':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg>
+      );
+    case 'cpu':
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="2" />
+          <rect x="9" y="9" width="6" height="6" />
+          <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+        </svg>
+      );
+    default:
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      );
+  }
+};
+
 export default function Achievements() {
   const sectionRef = useRef(null);
   const { open } = useLightbox();
@@ -21,7 +82,7 @@ export default function Achievements() {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.04, rootMargin: '0px 0px -32px 0px' }
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
@@ -47,16 +108,19 @@ export default function Achievements() {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {achievements.map((item, i) => (
+          {achievements.map((item, i) => {
+            const st = ACHIEVEMENT_STYLES[i % ACHIEVEMENT_STYLES.length];
+            return (
             <SpotlightCard
               key={item.title}
-              className="reveal-scale card-premium p-7 group flex flex-col justify-between bg-white dark:bg-[#07080a] border border-slate-200/80 dark:border-[#1b1c1e] hover:border-slate-300 dark:hover:border-[#2f3031] rounded-2xl transition-all duration-300"
+              className="reveal-scale card-premium p-6 sm:p-7 group relative overflow-hidden flex flex-col justify-between rounded-2xl"
               style={{ transitionDelay: `${i * 0.08}s` }}
             >
+              <div className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${st.bar} to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-300`} />
               <div className="relative z-10 tilt-pop flex flex-col h-full">
                 <div className="flex items-start justify-between mb-4">
-                  <div className="text-3xl opacity-90 group-hover:scale-105 transition-transform duration-300">
-                    {item.icon}
+                  <div className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${st.well}`}>
+                    <AchievementIcon type={st.type} />
                   </div>
                   {item.certificates && item.certificates.length > 0 && (
                     <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.12em] bg-slate-100 dark:bg-[#111214] text-slate-600 dark:text-[#9c9c9d] px-2.5 py-1 rounded border border-slate-200 dark:border-[#2f3031]">
@@ -166,7 +230,8 @@ export default function Achievements() {
                 )}
               </div>
             </SpotlightCard>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
